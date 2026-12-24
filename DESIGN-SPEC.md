@@ -1,0 +1,37 @@
+# Alta homepage recreation — video-derived design spec
+
+Source: user-provided homme.mp4, 1918×972, 30 fps, 61.61 seconds. Desktop-only observed. Reviewed continuous sample contact sheets across the entire recording and representative high-resolution frames.
+
+## Hierarchy and evidence
+| Time | Section | Visible composition |
+|---|---|---|
+| 0–2.4s | Hero | Full viewport pale #f3f3f3; flowing grainy charcoal wave; three large staggered lines; bottom four columns of micro-copy and scroll arrow. |
+| 2.5–6.7s | Reload / entrance | pale full-screen cover; blurred dark circular form scales/rotates into diagonal ellipse; wordmark appears; cover dissolves, staggered hero text reveals. |
+| 8.8–16.7s | Nav microinteraction | fixed centered pill, 4-square button; expanded frosted rounded panel; links, two columns of contact/socials, quote CTA; menu links roll vertically on hover; panel collapses. |
+| 17.5–20s | Clients + selected work | 5–6 pale logo tiles moving horizontally; intro label at left / offset heading with indented first line / supporting copy right. |
+| 20–25.5s | Projects | Two equal-width columns, near-square image tiles, 20–28px rounded corners; 5 projects and pale See More tile with growing circular hover background. Titles bottom-left, arrow bottom-right on hover. |
+| 25.5–29.5s | Results | Two/three-line heading; grid: founder portrait, 95% return rate, 50+ brands, 50+ projects, tool marks. Metrics roll upward; light section ends in big rounded corners. |
+| 29.5–35.5s | Services | dark #101010 panel; large centered/offset heading; four wide numbered rows alternating text/number sides, image in middle; subtle separators. On hover stack fans into three cards with perspective, brightness, offsets. |
+| 35.5–39s | Studio + process | light rounded panel; offset heading, intro and action; four small process cards in 2 columns staggered vertically. Rounded full-width behind-the-scenes feature image, dark overlay, centered play button expands on hover. |
+| 42–45s | Testimonials | dark section; oversized two-line heading, two dark tiles (trust score / quote and person), selectable avatar row. |
+| 45–49s | Pricing | light rounded panel, heading and two-column Standard/Pro cards centered, wide Project Based card. Pricing $3000/month, $5000/month, $3500/project. |
+| 48–52s | FAQ | left title/description/contact CTA; right six accordion questions with + icon rotating to ×, expanding pale panel and answer. |
+| 52–56.5s | Journal + newsletter | dark; offset heading and view all; uneven 1:2 article cards with top-left text, lower hover excerpt; quote and newsletter form in dark two-column panel. |
+| 57–61.6s | Footer | light rounded panel; large Stay Connected left with mail and locations/navigation/socials, right project contact fields, giant Alta® wordmark, legal row. |
+
+## Desktop measurement estimates at full 1918 × 972
+- Content width ~1742px with ~80px side gutters (4.2vw). Header pill ~350×72px, top 52px, centered; expanded ~435px wide. Top and bottom corners of alternating light sections ~60px radius. Image corner radii ~28px. Card gaps ~12px for project grid. Section vertical spacing ~150–240px, with offset heading grid: left label 25%, headline 50%, right supporting 25%. Headlines first line indented about 60px.
+- Hero heading around 112–118px at source resolution (5.9vw), tightly tracked (-.055em), leading ~1.06, semibold neo-grotesk. General section title ~76px (4vw), oversized titles ~112px, service row title ~56px. Main copy 18–20px, label ~16px. Helvetica/Arial-like sans; precise font cannot be determined. Footer wordmark nearly full width with raised registration symbol.
+- Palette: light #f2f2f2, lighter card #f8f8f8, text #111, dark section #0c0c0c, dark card #191919, secondary #777, light text #f3f3f3. Shadows limited to frosted nav, subtle cards; contrast and photo gradients.
+- Visual motion: hero continuously animated irregular waves with blur and film grain, 7–10s approximate loop; loader ~3.5s after reload, circle-to-ellipse and wordmark; clipped text line reveals translate upward over 0.65–0.9s, stagger ~0.12s; IntersectionObserver threshold around 15%; opacity/translate media entrance; navbar expansion ~0.45s, easing cubic-bezier(.22,1,.36,1); card hover ~0.35s; FAQ height transition ~0.35s. Values are estimates from observable change rather than original implementation values.
+- Hero bottom metadata: Who we are / Independent creative studio; What we do / Brand, imagery and web; Created in Dubai / Born in Manila; ©2024 Alta®; downward arrow.
+- Responsive adaptation: use fluid gutter and font scale; tablet 2-column projects, simpler results grid; phone single-column projects, services, pricing, FAQ and footer, maintain floating nav, hide less-important hero metadata as space dictates. The original mobile state was not observed.
+- Interaction: menu button toggles panel, closes on escape/outside/link; anchors for observed sections; gallery and articles open details (only homepage visible); FAQ toggles answers; pricing and quote links focus contact; video play link to observed clip; newsletter/contact validate locally, no unverified backend submissions. Respect prefers-reduced-motion, keyboard navigation and focus.
+
+## Implementation comparison and refinements
+The live browser preview was inspected at its available 1363 × 936 desktop viewport. Reference frames were 1918 × 972, so visual comparison was proportional rather than a same-pixel screenshot overlay. The second pass corrected the original FAQ title, right-column alignment, pricing card labels/weights/width, testimonial rating hierarchy and quote, newsletter title and underline-only input styling, footer field labels and columns, and enlarged the footer registration symbol. Removed an overlapping navigation artifact from the Mira photograph, cleaned a number of recorded cursors, and softened hero grain and menu blur. 
+Verified: full page loads, images load, no horizontal page overflow at the available desktop viewport, menu opens/closes, cards open/close details, FAQ changes the visible answer, and all local anchors resolve. Browser logs showed only browser-extension messages, not application errors. Mobile/tablet breakpoints were implemented from desktop evidence; actual phone/tablet browser screenshot verification was unavailable in the managed preview.
+
+## Motion-focused revision
+- Reanalyzed the hero entrance and moving wave from the video frame sequence. The canvas uses measured contour keyframes, interpolated spatially and temporally; the hero text now blends against the moving light/dark background. Rebuilt the orb-to-diagonal loader, clipped staggered headings, metadata entrance and rolling metric digits. Exact shader, typeface, and underlying animation curves are not recoverable; the observed motion was approximated.
+- Replaced the service image fan with the reference's same-direction three-card perspective flip: front travels left, middle and rear progress diagonally up-right, each rotates about Y by approximately -55 degrees. Desktop visual retest prompted reduced perspective distortion (roughly 118vw camera distance) and measured active offsets of -53%, -14%, and +20% along the horizontal axis. Open/close has a staggered eased transition; keyboard and touch users can toggle the stack. Twelve visible service images were rectified from frames of the supplied video. Hidden parts of overlapping rear cards were approximated using mirrored edge texture, so they cannot be identical to the original source assets.

@@ -1,0 +1,133 @@
+/* Contact route, measured against the 1904×976 reference. */
+.contact-page{background:var(--dark)}
+.contact-page .nav{background:rgba(250,250,250,.70)}
+.contact-page .nav a[aria-current=page],.contact-page .footer a[aria-current=page]{color:#777}
+.contact-surface{background:var(--paper);border-radius:0 0 var(--radius) var(--radius);padding-bottom:clamp(90px,11vw,210px);overflow:hidden}
+.contact-hero,.contact-main{display:grid;grid-template-columns:minmax(0,49.6fr) minmax(0,46.2fr);column-gap:3.9%}
+.contact-hero{align-items:end;padding-top:clamp(190px,14.4vw,278px);padding-bottom:clamp(65px,5.7vw,109px)}
+.contact-heading{align-self:end}
+.contact-eyebrow{color:#555;font-size:clamp(13px,.8vw,15.5px);margin-bottom:clamp(13px,.8vw,16px)}
+.contact-title{font-family:AltaInter,Arial,sans-serif;font-size:clamp(64px,6.07vw,117px);font-weight:500;line-height:1.02;letter-spacing:-.065em;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
+.contact-title>span,.contact-line>span{display:block}
+.contact-quote{align-self:end;min-width:0}
+.contact-quote-text{position:relative;letter-spacing:-.037em;font-size:clamp(25px,2.075vw,40px);line-height:1.27;font-weight:400;padding-left:clamp(30px,3.15vw,60px)}
+.contact-quote-mark{position:absolute;left:0;top:-.37em;font-family:Georgia,serif;font-size:1.98em;line-height:1;color:#333}
+.contact-line{display:block;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
+.contact-author{display:flex;align-items:center;gap:clamp(12px,1vw,20px);margin-top:clamp(23px,1.65vw,32px);margin-left:0}
+.contact-author img{width:clamp(40px,2.55vw,49px);height:clamp(40px,2.55vw,49px);border-radius:50%;object-position:center 20%}
+.contact-author p{font-size:clamp(13px,.9vw,17px);line-height:1.45}
+.contact-author small{font-size:clamp(11px,.77vw,15px);color:#999}
+.contact-author small span{padding-inline:5px}
+.contact-main{align-items:start}
+.contact-portrait{margin:0;position:relative;aspect-ratio:864/1011;overflow:hidden;border-radius:var(--tile);isolation:isolate;background:#a4a5a9;align-self:start}
+.contact-portrait-media{position:absolute;inset:0;overflow:hidden}
+.contact-portrait-media img{width:100%;height:auto;max-width:none;aspect-ratio:864/1152;object-fit:cover;transform:translateY(var(--portrait-shift,0px));will-change:transform}
+.contact-portrait-plus{position:absolute;right:3.9%;top:2.9%;width:clamp(34px,2.15vw,41px);height:clamp(34px,2.15vw,41px);border:1px solid #fffd;border-radius:50%;background:transparent;color:white;display:grid;place-items:center;transition:background .25s,color .25s,transform .35s var(--ease)}
+.contact-portrait-plus .plus{width:20px;height:20px}
+.contact-portrait-plus .plus::before,.contact-portrait-plus .plus::after{background:currentColor;width:14px;height:1px}
+.contact-portrait-plus:hover,.contact-portrait-plus:focus-visible{background:#fff;color:#111;transform:rotate(90deg)}
+.contact-portrait figcaption{position:absolute;bottom:3%;left:3.45%;color:white;display:grid;gap:4px;line-height:1.25;text-shadow:0 1px 15px #0005;pointer-events:none}
+.contact-portrait figcaption strong{font-size:clamp(20px,1.53vw,29px);letter-spacing:-.035em;font-weight:500}
+.contact-portrait figcaption span{font-size:clamp(12px,.84vw,16px)}
+.contact-right{padding:clamp(25px,1.55vw,30px) 0 0 clamp(12px,1.42vw,27px);min-width:0;width:91.5%}
+.inquiry-form{display:flex;flex-direction:column;gap:0;scroll-margin-top:120px}
+.inquiry-group{border:0;margin:0 0 clamp(43px,3.17vw,61px);padding:0;min-inline-size:0}
+.inquiry-group legend,.inquiry-detail>span{font-size:clamp(15px,.93vw,18px);line-height:1.4;margin-bottom:clamp(10px,.65vw,13px);font-weight:400;color:#252525;padding:0}
+.inquiry-type{display:inline-flex;align-items:center;gap:2px;padding:2px;background:var(--white);border-radius:100px;max-width:100%}
+.inquiry-type label,.inquiry-choices label{display:inline-flex;position:relative;cursor:pointer;max-width:100%}
+.inquiry-type input,.inquiry-choices input{position:absolute;opacity:0;width:1px;height:1px;padding:0}
+.inquiry-type span,.inquiry-choices span{display:block;line-height:1.2;white-space:normal;text-align:center;transition:background .25s var(--ease),color .25s var(--ease),transform .25s var(--ease)}
+.inquiry-type span{font-size:clamp(14px,.88vw,17px);padding:clamp(14px,.99vw,19px) clamp(15px,1.35vw,26px);border-radius:100px;color:#777}
+.inquiry-type input:checked+span{background:#151515;color:white}
+.inquiry-choices{display:flex;flex-wrap:wrap;gap:clamp(6px,.53vw,10px)}
+.inquiry-choices span{font-size:clamp(13px,.79vw,15px);border-radius:clamp(10px,.7vw,14px);padding:clamp(11px,.89vw,17px) clamp(13px,1.05vw,20px);background:#f9f9f9;color:#777}
+.inquiry-type label:hover input:not(:checked)+span,.inquiry-choices label:hover input:not(:checked)+span{background:#e4e4e4;color:#555}
+.inquiry-choices input:checked+span{background:#161616;color:#fff}
+.inquiry-choices input:active+span,.inquiry-type input:active+span{transform:scale(.97)}
+.inquiry-type input:focus-visible+span,.inquiry-choices input:focus-visible+span{outline:2px solid #555;outline-offset:2px}
+.inquiry-info{display:grid;grid-template-columns:1fr 1fr;gap:clamp(19px,1.6vw,30px)}
+.inquiry-info label{min-width:0}
+.inquiry-form input:not([type=radio]):not([type=checkbox]),.inquiry-form textarea{border-radius:0;border:0;border-bottom:1px solid #e4e4e4;padding:clamp(11px,.84vw,16px) 0;background:transparent;outline:0;box-shadow:none;color:var(--ink);font-size:clamp(15px,.9vw,17.5px);line-height:1.4;transition:border-color .2s}
+.inquiry-form input:not([type=radio]):not([type=checkbox]):focus,.inquiry-form textarea:focus{border-color:#777}
+.inquiry-personal{margin-bottom:clamp(25px,1.5vw,29px)}
+.inquiry-detail>span{display:block;margin-bottom:0}
+.inquiry-form textarea{resize:vertical;min-height:clamp(96px,6vw,115px);padding-top:clamp(5px,.5vw,10px)}
+.inquiry-submit{margin-top:clamp(31px,2.2vw,42px)}
+.inquiry-submit .button{width:100%;min-height:clamp(49px,3.15vw,60px);border-radius:clamp(9px,.7vw,14px);padding:12px clamp(18px,1.15vw,22px);background:#fafafa}
+.inquiry-submit .button:hover,.inquiry-submit .button:focus-visible{background:#171717;color:white}
+.inquiry-privacy{margin-top:clamp(26px,1.7vw,32px);color:#777;font-size:clamp(12px,.79vw,15px)}
+.inquiry-privacy button{border:0;background:none;color:#252525;padding:0;font-size:inherit}
+.inquiry-privacy button:hover{text-decoration:underline}
+.inquiry-submit .form-status{margin-top:12px}
+.contact-information{margin-top:clamp(96px,6.5vw,124px);padding-left:clamp(0px,.42vw,8px)}
+.contact-email small{display:block;color:#888;font-size:clamp(15px,.95vw,18px);margin-bottom:8px}
+.contact-email a{display:inline-block;font-size:clamp(26px,2.07vw,40px);letter-spacing:-.04em;line-height:1.3;max-width:100%;overflow-wrap:anywhere;border-bottom:1px solid #777;padding-bottom:4px;transition:color .2s,border-color .2s}
+.contact-email a:hover{color:#666;border-color:#666}
+.contact-info-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(15px,2.4vw,46px);margin-top:clamp(55px,4.6vw,87px);max-width:95%}
+.contact-info-grid h2{font-size:clamp(20px,1.31vw,25px);color:#929292;line-height:1.35;letter-spacing:-.035em;margin-bottom:11px;font-weight:400}
+.contact-info-grid address,.contact-info-grid p{font-size:clamp(15px,.93vw,18px);line-height:1.4;font-style:normal;max-width:265px}
+.contact-clock{display:inline-block;width:.76em;height:.76em;border:1px solid #777;border-radius:50%;position:relative;margin-left:3px;vertical-align:baseline}
+.contact-clock::before{content:"";position:absolute;left:48%;top:13%;height:38%;width:1px;background:#777}
+.contact-clock::after{content:"";position:absolute;left:48%;top:49%;width:32%;height:1px;background:#777;transform:rotate(48deg);transform-origin:left center}
+.contact-page .faq{grid-template-columns:minmax(0,49.6fr) minmax(0,46.2fr);column-gap:3.9%;padding-top:clamp(152px,13.1vw,250px)}
+.contact-page .faq-intro h2{font-family:AltaInter,Arial,sans-serif;font-size:clamp(68px,6.1vw,116px);letter-spacing:-.07em;line-height:1;margin-bottom:clamp(20px,1.9vw,36px);font-weight:500}
+.contact-page .faq-intro>p{max-width:clamp(300px,23vw,438px);font-size:clamp(15px,.98vw,19px);line-height:1.43}
+.contact-page .faq-contact{margin-top:clamp(45px,3.4vw,65px)}
+.contact-page .faq-contact>p:first-child{font-size:clamp(16px,1vw,19px);color:#777;line-height:1.55}
+.contact-page .faq-contact>p:first-child::first-line{font-size:clamp(19px,1.2vw,23px);color:#333}
+.contact-page .faq-contact .button{width:min(100%,327px);min-height:clamp(50px,3.15vw,60px);margin-top:clamp(14px,1vw,19px)}
+.contact-page .faq-list details{border-bottom-color:#e6e6e6}
+.contact-page .faq-list summary{min-height:clamp(86px,7vw,134px);font-size:clamp(18px,1.34vw,26px);padding:clamp(16px,1.5vw,29px)}
+.contact-page .faq-list .plus{width:clamp(34px,2.6vw,49px);height:clamp(34px,2.6vw,49px);border:1px solid #e9e9e9;border-radius:50%;background:#f6f6f6}
+.contact-page .faq-list .plus:before,.contact-page .faq-list .plus:after{height:1px;width:17px}
+.contact-page .faq-list details[open]{padding:0;background:#f9f9f9}
+.contact-page .faq-list .answer p{padding:0 clamp(16px,1.5vw,29px) 32px;color:#555;max-width:95%}
+.contact-page .faq-list details summary:hover .plus{background:#e6e6e6}
+.contact-page .journal{padding-top:clamp(90px,9vw,172px)}
+/* Intro starts with blank paper; title/quote reveal first, then media + inquiry, then navigation. */
+.contact-ready .contact-title>span{animation:contact-line-in .82s var(--ease) .12s both}
+.contact-ready .contact-line>span{animation:contact-line-in .82s var(--ease) .17s both}
+.contact-ready .contact-line:nth-of-type(3)>span{animation-delay:.22s}
+.contact-ready .contact-line:nth-of-type(4)>span{animation-delay:.27s}
+.contact-ready .contact-quote-mark{animation:contact-fade .6s var(--ease) .17s both}
+.contact-ready .contact-enter{animation:contact-rise .7s var(--ease) calc(.15s + var(--step,0)*.075s) both}
+.contact-ready .contact-portrait{animation:contact-media-in .85s var(--ease) .28s both}
+.contact-ready .nav{animation:contact-nav-in .72s var(--ease) 1.18s both}
+.contact-ready .contact-scroll:not(.in-view){opacity:0;transform:translateY(24px)}
+.contact-ready .contact-scroll{transition:opacity .62s var(--ease),transform .72s var(--ease)}
+.contact-ready .contact-scroll.in-view{opacity:1;transform:none}
+.contact-ready .contact-scroll:focus-within{opacity:1;transform:none}
+@keyframes contact-line-in{from{transform:translateY(108%)}to{transform:none}}
+@keyframes contact-fade{from{opacity:0}to{opacity:1}}
+@keyframes contact-rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes contact-media-in{from{opacity:0;clip-path:inset(0 0 18% 0 round var(--tile));transform:translateY(18px)}to{opacity:1;clip-path:inset(0 round var(--tile));transform:none}}
+@keyframes contact-nav-in{from{opacity:0;transform:translate(-50%,-12px)}to{opacity:1;transform:translate(-50%,0)}}
+.contact-skip-intro .contact-title>span,.contact-skip-intro .contact-line>span,.contact-skip-intro .contact-quote-mark,.contact-skip-intro .contact-enter,.contact-skip-intro .contact-portrait,.contact-skip-intro .nav{animation:none}
+@media(max-width:1300px){.contact-line{display:inline;overflow:visible}.contact-line>span{display:inline}.contact-line:not(:last-child)::after{content:' '}.contact-quote-text{font-size:clamp(25px,2.2vw,37px)}.contact-right{width:100%;padding-left:0}.contact-portrait{aspect-ratio:864/1011}.contact-page .faq-list summary{padding-inline:14px}}
+@media(max-width:1024px){.contact-hero{padding-top:clamp(145px,19vw,205px);padding-bottom:65px;column-gap:4%}.contact-title{font-size:clamp(60px,7.3vw,82px)}.contact-quote-text{font-size:clamp(22px,2.75vw,29px)}.contact-author{margin-top:19px}.contact-main{column-gap:4%}.contact-portrait{border-radius:20px}.inquiry-group{margin-bottom:38px}.inquiry-personal{margin-bottom:23px}.inquiry-choices{gap:7px}.inquiry-choices span{padding:12px 13px}.contact-info-grid{gap:16px;max-width:none}.contact-page .faq{padding-top:135px}}
+@media(max-width:700px){.contact-hero,.contact-main,.contact-page .faq{grid-template-columns:1fr;gap:0}.contact-hero{padding-top:clamp(128px,20vw,165px);padding-bottom:38px}.contact-eyebrow{margin-bottom:14px}.contact-title{font-size:clamp(61px,11.8vw,88px)}.contact-quote{margin-top:35px}.contact-quote-text{font-size:clamp(24px,5.9vw,35px);padding-left:35px;line-height:1.3}.contact-author{margin-top:20px;gap:12px}.contact-author img{width:42px;height:42px}.contact-portrait{aspect-ratio:864/1011;max-height:610px;border-radius:var(--tile)}.contact-portrait-media img{height:auto;width:100%;transform:translateY(var(--portrait-shift,0px))}.contact-portrait figcaption{bottom:17px;left:17px;gap:3px}.contact-portrait figcaption strong{font-size:23px}.contact-portrait figcaption span{font-size:12px}.contact-right{padding-top:44px;width:100%}.inquiry-group{margin-bottom:32px}.inquiry-group legend{margin-bottom:10px}.inquiry-personal{margin-bottom:24px}.inquiry-type span,.inquiry-choices span{min-height:44px;display:grid;place-items:center}.inquiry-choices span{font-size:13px;padding:10px 14px}.inquiry-form textarea{min-height:105px}.inquiry-submit{margin-top:28px}.contact-information{margin-top:68px;padding:0}.contact-info-grid{margin-top:41px;gap:22px}.contact-info-grid address,.contact-info-grid p{font-size:14px}.contact-email a{font-size:clamp(26px,6.5vw,39px)}.contact-page .faq{padding-top:96px;gap:42px}.contact-page .faq-intro h2{font-size:72px}.contact-page .faq-contact{margin-top:31px}.contact-page .faq-list summary{min-height:78px;font-size:17px;padding:16px 8px}.contact-surface{padding-bottom:78px}.contact-page .faq-list .answer p{padding-inline:10px}}
+@media(max-width:400px){.inquiry-info{grid-template-columns:1fr;gap:10px}.contact-info-grid{grid-template-columns:1fr;gap:22px}.contact-info-grid address,.contact-info-grid p{max-width:none}.contact-title{font-size:15vw}.contact-quote-text{font-size:23px}}
+@media(prefers-reduced-motion:reduce){.contact-ready .contact-enter,.contact-ready .contact-title>span,.contact-ready .contact-line>span,.contact-ready .contact-quote-mark,.contact-ready .contact-portrait,.contact-ready .nav{animation:none!important;opacity:1;transform:none;clip-path:none}.contact-ready .contact-scroll:not(.in-view){opacity:1;transform:none}.contact-portrait-media img{transform:none;will-change:auto}}
+/* Reference comparison adjustments. */
+@media(min-width:1301px){.contact-title>span{scale:1.065 1;transform-origin:left center}.inquiry-group:nth-child(2) .inquiry-choices{max-width:83%}}
+.contact-author img{object-position:center 6%}
+/* Second reference pass: quote metrics, accordion spacing, and full journal artwork. */
+.contact-quote-text{font-family:AltaInter,Arial,sans-serif;letter-spacing:-.035em}
+.contact-quote-mark{top:-.15em;font-family:Arial,sans-serif;font-weight:700;font-size:1.75em}
+.contact-author img{object-position:center}
+.contact-page .faq-list details[open]{margin-block:9px 10px}
+.contact-page .faq-list details[open] .plus{background:transparent;border-color:transparent}
+.contact-page .faq-list details[open] summary{min-height:clamp(70px,5.7vw,108px)}
+.contact-page .faq-list .answer p{font-size:clamp(14px,.94vw,18px);color:#777;max-width:100%;line-height:1.4}
+.contact-page .contact-article picture{display:block;width:100%;height:100%}
+.contact-page .footer-email a{font-size:clamp(26px,2.07vw,40px)}
+@media(min-width:1025px){
+ .contact-page .article-grid .contact-article{height:clamp(430px,41.4vw,790px)}
+ .contact-page .contact-article img{filter:none;object-fit:fill}
+ .contact-page .contact-article::after{background:none}
+ .contact-page .contact-article .article-head{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ .contact-page .contact-article:hover img,.contact-page .contact-article:focus-visible img{filter:blur(3px) brightness(.68);transform:scale(1.015)}
+ .contact-page .contact-article:hover::after,.contact-page .contact-article:focus-visible::after{background:linear-gradient(transparent 40%,#0009)}
+ .contact-page .contact-article .article-bottom{font-size:clamp(14px,.9vw,17px);align-items:end}
+}
+@media(max-width:700px){.contact-page .faq-list details[open] summary{min-height:76px}.contact-page .footer-email a{font-size:clamp(25px,6.5vw,39px)}}
