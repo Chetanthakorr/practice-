@@ -81,3 +81,9 @@ html:has(.home-page) {overflow-x:hidden;}
 
 .home-page.hero-fallback .hero {background:#181818;}
 .home-page.hero-fallback #wave {display:none;}
+
+/* Keep the three headline lines intact at wide desktop sizes. */
+@media(min-width:1440px){
+ .home-page .hero h1 {left:23%;width:54%;font-size:clamp(56px,5.8vw,130px);}
+ .home-page .hero-line {white-space:nowrap;}
+}
