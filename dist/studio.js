@@ -6,6 +6,23 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $ = (selector, parent = document) => parent.querySelector(selector);
   const $$ = (selector, parent = document) => [...parent.querySelectorAll(selector)];
+  // Render the chrome reflections only while the wordmark is on screen.
+  const chromeSvg = $('.chrome-wordmark');
+  if (chromeSvg) {
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    let chromeVisible = false;
+    const syncChrome = () => {
+      if (motion.matches || !chromeVisible || document.hidden) chromeSvg.pauseAnimations();
+      else chromeSvg.unpauseAnimations();
+    };
+    syncChrome();
+    new IntersectionObserver(([entry]) => {
+      chromeVisible = entry.isIntersecting;
+      syncChrome();
+    }).observe(chromeSvg);
+    motion.addEventListener('change', syncChrome);
+    document.addEventListener('visibilitychange', syncChrome);
+  }
   const video = $('.mercury video');
   const mercury = video.parentElement;
   let videoVisible = false, videoFrame = 0;

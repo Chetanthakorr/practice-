@@ -115,6 +115,7 @@
 .team-plus:hover,.team-plus:focus-visible{color:#fff;background:#171717;transform:rotate(90deg)}
 .studio-approach{padding-top:clamp(55px,4.5vw,100px)}
 .studio-approach .studio-title-row{margin-bottom:clamp(60px,6vw,120px)}
+.studio-approach .studio-title-row h2{grid-column:2 / -1}
 .approach-row{min-height:clamp(195px,13.65vw,270px);padding:clamp(25px,2.1vw,42px) 0;display:grid;grid-template-columns:25% 39% 36%;align-items:start}
 .approach-row>span{grid-column:2;color:#999;font-size:clamp(13px,.92vw,19px)}
 .approach-row>div{grid-column:3}
@@ -122,7 +123,8 @@
 .studio-cta{padding-top:clamp(110px,8vw,155px);padding-bottom:clamp(90px,8vw,155px)}
 .studio-cta-grid{display:grid;grid-template-columns:32.5% 67.5%;align-items:start}
 .studio-chrome{justify-self:end;margin-right:clamp(35px,4.5vw,90px);width:clamp(64px,7.3vw,145px)}
-.studio-chrome img{height:auto;mix-blend-mode:screen}
+.chrome-wordmark{display:block;width:100%;height:auto;overflow:visible}
+.chrome-lettering{font-family:AltaInter,Arial,Helvetica,sans-serif;font-size:150px;font-weight:400;letter-spacing:-.045em;paint-order:stroke fill}
 .studio-cta-copy h2{font-size:var(--studio-display);font-weight:500;line-height:1.12;letter-spacing:-.06em}
 .studio-cta-detail{margin-top:clamp(38px,4vw,81px);max-width:56%;color:#a8a8a8;font-size:clamp(15px,1.04vw,21px);line-height:1.5}
 .studio-cta-detail p:first-child{color:#f1f1f1;margin-bottom:15px}

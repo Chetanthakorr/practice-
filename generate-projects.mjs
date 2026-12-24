@@ -1,6 +1,6 @@
 import {readFile,writeFile} from 'node:fs/promises';
 import {projects} from './project-data.mjs';
-const work=await readFile(new URL('./work.html',import.meta.url),'utf8');
+const work=await readFile(new URL('./Craft.html',import.meta.url),'utf8');
 const home=await readFile(new URL('./index.html',import.meta.url),'utf8');
 const header=work.match(/<header class="nav"[\s\S]*?<\/header>/)[0].replace('aria-current="page"','aria-current="location"');
 const footer=work.match(/<footer class="footer[\s\S]*?<\/footer>/)[0].replace('aria-current="page"','aria-current="location"');
@@ -36,7 +36,7 @@ ${header}
 ${p.gallery.map(g=>`<div class="case-gallery-row ${g.media.length===2?'case-pair':'case-wide'}" data-direction="${g.direction}">${g.media.map((m,k)=>`<figure class="case-media" data-direction="${g.direction==='center'?(k===0?'left':'right'):g.direction}">${img(m)}</figure>`).join('')}</div>`).join('\n')}
 </section>
 <section class="case-conclusion container" aria-label="Final thoughts">${marker('03','Final Thoughts')}${row('Conclusion',[p.conclusion])}</section>
-<section class="case-next container" aria-labelledby="next-heading"><div class="case-next-header case-reveal"><span class="case-next-label">Alta®</span><div><h2 id="next-heading">Next Project</h2><a class="case-view-all" href="work.html#all-projects" data-page-transition>View all <span>↗</span></a></div></div>${nextCard}</section>
+<section class="case-next container" aria-labelledby="next-heading"><div class="case-next-header case-reveal"><span class="case-next-label">Alta®</span><div><h2 id="next-heading">Next Project</h2><a class="case-view-all" href="Craft.html#all-projects" data-page-transition>View all <span>↗</span></a></div></div>${nextCard}</section>
 ${faq}
 </div>${footer}</main>${dialog}
 </body></html>`;
