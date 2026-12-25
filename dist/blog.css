@@ -155,3 +155,7 @@
  .journal-intro .nav {transform:translateX(-50%);pointer-events:auto;}
  .js-ready .journal-reveal:not(.journal-in-view) .newsletter-quote,.js-ready .journal-reveal:not(.journal-in-view) .newsletter-form {opacity:1;transform:none;}
 }
+
+/* Match the shared wordmark scale for the longer HolyKnot name. */
+.blog-page .footer-mark {font-size:clamp(60px,22vw,805px);}
+@media(max-width:700px){.blog-page .footer-mark {font-size:20vw;}}
