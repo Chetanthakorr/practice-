@@ -40,7 +40,7 @@
   // Preserve the plan the visitor selected on the Home page.
   const plan = new URLSearchParams(location.search).get('plan');
   if (['Standard', 'Pro', 'Project Based'].includes(plan)) {
-    form.elements.type.value = plan === 'Project Based' ? 'Project based' : 'Retainer';
+    form.elements.type.value = plan === 'Project Based' ? 'Project-Based' : 'Creative Retainer';
     form.elements.message.value = 'I’m interested in the ' + plan + ' plan.\n';
   }
   // The existing static site has no server-side form endpoint: compose an email
@@ -49,14 +49,20 @@
     event.preventDefault();
     if (!form.reportValidity()) return;
     const fields = new FormData(form);
+    const attachments = [...form.querySelector('[name="attachments"]').files].map(file => file.name);
     const lines = [
       'Name: ' + fields.get('name'), 'Email: ' + fields.get('email'),
-      'Type: ' + fields.get('type'),
+      'Contact number: ' + fields.get('phone'),
+      'Company or brand name: ' + fields.get('company'),
+      'Existing website: ' + (fields.get('website') || 'Not provided'),
+      'Engagement type: ' + fields.get('type'),
       'Services: ' + (fields.getAll('service').join(', ') || 'Not specified'),
-      'Budget: ' + (fields.get('budget') || 'Not specified'),
-      '', 'Project details:', fields.get('message')
+      'Indicative budget: ' + (fields.get('budget') || 'Not provided'),
+      '', 'Project details:', fields.get('message'),
+      '', 'Expected project timeline: ' + (fields.get('timeline') || 'Not provided'),
+      'Project brief/reference files (attach manually): ' + (attachments.join(', ') || 'None selected')
     ];
-    form.querySelector('.form-status').textContent = 'Your inquiry is ready as an email draft. Send it from your email app to complete your request.';
-    location.href = 'mailto:altastudio@gmail.com?subject=' + encodeURIComponent('Project inquiry — ' + fields.get('name')) + '&body=' + encodeURIComponent(lines.join('\n'));
+    form.querySelector('.form-status').textContent = 'Your inquiry details are ready in an email draft. Attach any selected files and send the email to complete your request.';
+    location.href = 'mailto:HolyKnotstudio@gmail.com?subject=' + encodeURIComponent('Project inquiry — ' + fields.get('name')) + '&body=' + encodeURIComponent(lines.join('\n'));
   });
 })();

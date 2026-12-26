@@ -217,6 +217,29 @@ textarea:focus-visible {
   background: #383838
 }
 
+.upte {
+  display: flex;
+  align-items: center;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 22px; 
+  
+
+}
+
+.upno {
+  display: flex;
+  align-items: center;
+  align-items: center;
+  justify-content: center;
+  gap: 0px;
+  /* margin-bottom: 32px */
+  margin-bottom: -12px;
+  
+
+}
+
 .sr-only {
   position: absolute;
   width: 1px;
@@ -250,6 +273,7 @@ textarea:focus-visible {
   height: clamp(55px, 3.8vw, 73px);
   padding: 0 clamp(18px, 1.63vw, 31px)
 }
+
 
 .wordmark {
   font-weight: 600;

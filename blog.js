@@ -35,6 +35,7 @@
   }
   // Fitted shared reflectance ramp: dark base, broad high-luminance band,
   // then the softer gray side when that pole turns towards the camera.
+
   const LUT_N=4096,material=new Float32Array(LUT_N);
   for(let i=0;i<LUT_N;i++){
     const q=i/(LUT_N-1)*2-1;

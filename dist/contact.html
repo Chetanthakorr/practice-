@@ -23,7 +23,7 @@
     <div class="nav-panel" id="nav-panel" inert>
       <nav class="nav-links" aria-label="Main navigation">
         <a href="index.html"><span>Home</span><span aria-hidden="true">Home</span></a><a
-          href="Craft.html"><span>Work</span><span aria-hidden="true">Work</span></a><a
+          href="Craft.html"><span>Our Craft</span><span aria-hidden="true">Our Craft</span></a><a
           href="studio.html"><span>Studio</span><span aria-hidden="true">Studio</span></a><a
           href="blog.html"><span>Blog</span><span aria-hidden="true">Blog</span></a><a href="contact.html"
           aria-current="page"><span>Contact</span><span aria-hidden="true">Contact</span></a>
@@ -57,7 +57,8 @@
           <div class="contact-author contact-enter" style="--step:2"><img src="assets/contact/talvinder-avatar.jpg"
               alt="" width="52" height="52">
             <div>
-              <p>Talvinder Grey</p><small>Content Systems Lead <span>·</span> HolyKnot®</small>
+              <p>Harshit Trivedi
+</p><small>Founder & Creative Director<span>·</span> HolyKnot®</small>
             </div>
           </div>
         </div>
@@ -75,48 +76,66 @@
         <div class="contact-right">
           <form class="inquiry-form" id="project-inquiry">
             <fieldset class="inquiry-group contact-enter" style="--step:3">
-              <legend>Select type</legend>
-              <div class="inquiry-type">
-                <label class="choice-type"><input type="radio" name="type" value="Project based" checked><span>Project
-                    based</span></label>
-                <label class="choice-type"><input type="radio" name="type"
-                    value="Retainer"><span>Retainer</span></label>
-              </div>
+              <legend>Engagement and service selection</legend>
+              <label class="inquiry-field"><span>Engagement type</span>
+                <select class="inquiry-select" name="type" required>
+                  <option value="" selected disabled>Select engagement type</option>
+                  <option value="Project-Based">Project-Based</option>
+                  <option value="Creative Retainer">Creative Retainer</option>
+                  <option value="Strategic Consultancy">Strategic Consultancy</option>
+                  <option value="Not sure yet">Not sure yet</option>
+                </select>
+              </label>
             </fieldset>
             <fieldset class="inquiry-group contact-enter" style="--step:4">
-              <legend>Which service?</legend>
+              <legend>Which services are you interested in?</legend>
+              <p class="inquiry-group-note">Creative services / integrated engagements</p>
               <div class="inquiry-choices">
-                <label class="choice"><input type="checkbox" name="service" value="Brand Identity"><span>Brand
-                    Identity</span></label>
-                <label class="choice"><input type="checkbox" name="service"
-                    value="Art Direction &amp; Photography"><span>Art Direction &amp; Photography</span></label>
-                <label class="choice"><input type="checkbox" name="service" value="Motion &amp; Film"><span>Motion &amp;
-                    Film</span></label>
-                <label class="choice"><input type="checkbox" name="service" value="Content Systems"><span>Content
-                    Systems</span></label>
+                <label class="choice"><input type="checkbox" name="service" value="Brand Strategy &amp; Consultancy"><span>Brand Strategy &amp; Consultancy</span></label>
+                <label class="choice"><input type="checkbox" name="service" value="Brand Identity &amp; Design"><span>Brand Identity &amp; Design</span></label>
+                <label class="choice"><input type="checkbox" name="service" value="Graphic &amp; Communication Design"><span>Graphic &amp; Communication Design</span></label>
+                <label class="choice"><input type="checkbox" name="service" value="Packaging &amp; Product Design"><span>Packaging &amp; Product Design</span></label>
+                <label class="choice"><input type="checkbox" name="service" value="Digital &amp; Social Media Creative"><span>Digital &amp; Social Media Creative</span></label>
+                <label class="choice"><input type="checkbox" name="service" value="Environmental &amp; Experiential Design"><span>Environmental &amp; Experiential Design</span></label>
+                <label class="choice"><input type="checkbox" name="service" value="Creative Direction &amp; Integrated Campaigns"><span>Creative Direction &amp; Integrated Campaigns</span></label>
+                <label class="choice"><input type="checkbox" name="service" value="Complete Brand Development / Rebranding"><span>Complete Brand Development / Rebranding</span></label>
+                <label class="choice"><input type="checkbox" name="service" value="Open to recommendations"><span>Open to recommendations</span></label>
               </div>
+              <p class="inquiry-note">Complete Brand Development / Rebranding is an integrated engagement, not an additional independent service category. Website design and development are directed to HolyTech.</p>
             </fieldset>
-            <fieldset class="inquiry-group contact-enter" style="--step:5">
-              <legend>Project budget range</legend>
-              <div class="inquiry-choices">
-                <label class="choice"><input type="radio" name="budget" value="$3-5k"><span>$3-5k</span></label>
-                <label class="choice"><input type="radio" name="budget" value="$5-10k"><span>$5-10k</span></label>
-                <label class="choice"><input type="radio" name="budget" value="$10k+"><span>$10k+</span></label>
-              </div>
-            </fieldset>
+            <label class="inquiry-field inquiry-group contact-enter" style="--step:5">
+              <span>Indicative budget (optional)</span>
+              <input type="text" name="budget" placeholder="Enter your approximate budget and currency">
+            </label>
             <fieldset class="inquiry-group inquiry-personal contact-enter" style="--step:6">
-              <legend>Personal info</legend>
-              <div class="inquiry-info"><label><span class="sr-only">Your name</span><input name="name"
-                    placeholder="Your name" autocomplete="name" required></label><label><span
-                    class="sr-only">Email</span><input name="email" type="email" placeholder="Email"
-                    autocomplete="email" required></label></div>
+              <legend>Personal &amp; business information</legend>
+              <div class="inquiry-info">
+                <label><span>Name</span><input name="name" placeholder="Your name" autocomplete="name" required></label>
+                <label><span>Email address</span><input name="email" type="email" placeholder="Your email address"
+                    autocomplete="email" required></label>
+                <label><span>Contact number</span><input name="phone" type="tel" placeholder="Your contact number"
+                    autocomplete="tel" required></label>
+                <label><span>Company or brand name</span><input name="company" placeholder="Company or brand name"
+                    autocomplete="organization" required></label>
+                <label class="inquiry-website"><span>Existing website (optional)</span><input name="website" type="text"
+                    placeholder="Existing website, if applicable" autocomplete="url"></label>
+              </div>
             </fieldset>
-            <label class="inquiry-detail contact-enter" style="--step:7"><span>Project details</span><textarea
-                name="message" rows="4"
-                placeholder="Share your goals, expectations, concerns, and anything we should know."
-                required></textarea></label>
-            <div class="inquiry-submit contact-enter" style="--step:8"><button class="button button-light"
-                type="submit">Submit <span aria-hidden="true">→</span></button>
+            <div class="inquiry-project contact-enter" style="--step:7">
+              <h2 class="inquiry-project-heading">Let us know about your project.</h2>
+              <label class="inquiry-detail"><span>Project details</span><textarea name="message" rows="4"
+                  placeholder="Tell us about your business, objectives, creative requirements and any expectations you have for this project."
+                  required></textarea></label>
+              <label class="inquiry-field inquiry-timeline"><span>Expected project timeline (optional)</span>
+                <input type="text" name="timeline" placeholder="Expected project timeline">
+              </label>
+              <label class="inquiry-field inquiry-upload"><span>Upload project brief or reference files (optional)</span>
+                <input type="file" name="attachments" multiple aria-describedby="inquiry-upload-note">
+                <small id="inquiry-upload-note">Selected files are listed in the email draft but are not attached automatically. Please attach them before sending.</small>
+              </label>
+            </div>
+            <div class="inquiry-submit contact-enter" style="--step:8">
+              <button class="button button-light" type="submit">Submit enquiry <span aria-hidden="true">→</span></button>
               <p class="inquiry-privacy">By submitting, you agree to our <button type="button"
                   data-detail="privacy">privacy policy</button></p>
               <p class="form-status" role="status"></p>
@@ -194,19 +213,16 @@
         </div>
       </div>
     </div>
-    <section class="journal dark-section" id="blog">
+   <section class="journal dark-section" id="blog">
       <div class="container">
-        <div class="section-head reveal"><span class="eyebrow">//&nbsp; Blog</span>
-          <h2 class="indented">Notes from us and<br>the studio</h2><a href="blog.html" class="button button-muted">View
+        <div class="section-head reveal"><span class="eyebrow">//&nbsp;Knoteworthy — Blogs & Insights</span>
+          <h2 class="indented">Ideas worth getting<br> tied up in.</h2><a href="blog.html"
+            class="button button-muted">View
             all <span>↗</span></a>
         </div>
         <div class="article-grid" id="articles">
-          <button class="article contact-article"
-            data-journal-url="article.html?story=why-we-stopped-presenting-three-options">
-            <picture>
-              <source media="(min-width:1025px)" srcset="assets/contact/blog-process-card.jpg"><img
-                src="assets/blog-process.jpg" alt="Fashion design sketches and brand moodboard">
-            </picture>
+          <button class="article" data-journal-url="article.html?story=why-we-stopped-presenting-three-options"><img
+              src="assets/blog-process.jpg" alt="Fashion design sketches and brand moodboard">
             <div class="article-head"><small>Process &nbsp; · &nbsp; Mar 18, 2025</small>
               <h3>Why we stopped<br>presenting three<br>options</h3>
             </div>
@@ -214,25 +230,20 @@
               <p>One direction, built from the work that came before it.</p><span>↗</span>
             </div>
           </button>
-          <button class="article contact-article"
-            data-journal-url="article.html?story=a-brand-is-an-identity-you-create">
-            <picture>
-              <source media="(min-width:1025px)" srcset="assets/contact/blog-identity-card.jpg"><img
-                src="assets/blog-identity.jpg" alt="Monochrome fashion campaign portrait">
-            </picture>
-            <div class="article-head"><small>Identity &nbsp; · &nbsp; Jan 16, 2024</small>
+          <button class="article" data-journal-url="article.html?story=a-brand-is-an-identity-you-create"><img
+              src="assets/blog-identity.jpg" alt="Monochrome fashion campaign portrait">
+            <div class="article-head"><small>Identity &nbsp; · &nbsp; Jan 16, 2026</small>
               <h3>A brand is an identity<br>you create</h3>
             </div>
             <div class="article-bottom">
-              <p>A logo is one decision; a brand is thousands of them made consistently. On why we deliver rules,
-                components, and templates instead of artifacts — and how a system keeps making decisions long after the
-                studio has left.</p><span>↗</span>
+              <p>What makes a brand feel like itself, beyond the logo.</p><span>↗</span>
             </div>
           </button>
         </div>
-        <div class="newsletter contact-scroll">
+        <div class="newsletter">
           <div class="newsletter-quote">
-            <blockquote>“A knot is only as strong as the threads that form it. A brand is no different. Every decision, every detail and every expression must hold together.”
+            <blockquote>“A knot is only as strong as the threads that form it. A brand is no different. Every decision,
+              every detail and every expression must hold together.”
             </blockquote>
             <div class="newsletter-author"><img src="assets/caprice.jpg" alt="">
               <div>
@@ -241,14 +252,25 @@
             </div>
           </div>
           <div class="newsletter-form">
-            <h3>Newsletter</h3>
+
+            <div class="upno">
+
+              <h3>The Knoteworthy Edition.
+
+              </h3>
+            </div>
+            <div class="upte">
+
+
+              <h4>Our Newsletter</h4>
+            </div>
             <form id="subscribe-form"><label><span class="sr-only">Name</span><input name="name" placeholder="Your Name"
                   required></label><label><span class="sr-only">Email</span><input type="email" name="email"
                   placeholder="Email" required></label><button class="button button-muted" type="submit">Subscribe
                 <span>↗</span></button>
               <p class="form-status" role="status"></p>
-            </form><small class="newsletter-note">Subscribe for launches, writing, and the occasional honest opinion. No
-              trends.</small>
+            </form><small class="newsletter-note">Creative insights, studio updates and ideas worth getting tied up
+              in.</small>
           </div>
         </div>
       </div>

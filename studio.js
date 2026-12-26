@@ -164,6 +164,7 @@
   }
   addEventListener('scroll', schedule, {passive:true});
   addEventListener('resize', schedule, {passive:true});
+   
   addEventListener('pageshow', schedule);
   document.addEventListener('focusin', event => {
     for (const item of targets) {
