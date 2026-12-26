@@ -34,21 +34,29 @@
       top:x=>mix(curve(a[3],x),curve(b[3],x),p),
       bottom:x=>mix(curve(a[4],x),curve(b[4],x),p)};
   }
+
+
+
+  // index.html the hero section i want this wave first top colour should be this  #d62828    rest dont change anything 
   function waveAt(t) {
     const q=((t%CYCLE)+CYCLE)%CYCLE;
     let i=0;while(i<ALTA_WAVE.length-1&&q>ALTA_WAVE[i+1][0])i++;
     const a=ALTA_WAVE[i],b=ALTA_WAVE[(i+1)%ALTA_WAVE.length];
     const p=progress(a[0],i===ALTA_WAVE.length-1?CYCLE:b[0],q);
+
+
     // The final five seconds return smoothly to the opening ribbon.
     const k=i===ALTA_WAVE.length-1?smooth(0,1,p):p;
     return {left:0,right:1,top:x=>mix(curve(a[1],x),curve(b[1],x),k),bottom:()=>1.57};
   }
   // Measurements: top edge crosses 50% ink about 20px into its feather;
   // the lower band becomes gray about 0.28 viewport heights below that edge.
-  const N=2048, edge=new Float32Array(N), shade=new Float32Array(N);
+  const N=2048, edge=new Float32Array(N), shade=new Float32Array(N), rim=new Float32Array(N);
   for(let i=0;i<N;i++){
     const d=(i/(N-1)-.5)*1.4;
     edge[i]=smooth(-.046,.046,d);
+    // A soft #D47F4B crest fades into the original charcoal body.
+    rim[i]=smooth(-.065,-.008,d)*(1-smooth(-.008,.065,d));
     // Right after unfolding the underside of the black ribbon opens to gray.
     shade[i]=mix(25,78,smooth(.20,.35,d))-8*smooth(.045,.16,d)*(1-smooth(.19,.28,d));
   }
@@ -109,7 +117,7 @@
         slopes[x]=Math.max(.8,1/Math.sqrt(1+s*s));lowerSlopes[x]=Math.max(.8,1/Math.sqrt(1+b*b));
       }
     }
-    // The steady field no longer needs an outer lens mask. Keep the
+    // The steady field no longer needs an outer lens mask. Keep the  
     // per-pixel pass small and consistent on lower-powered devices.
     if(t>=END_EXPANSION){
       for(let y=0;y<h;y++){
@@ -118,7 +126,10 @@
           const idx=y*w+x,i=idx*4,grit=noise[idx],d=v-top[x];
           const a=edge[lookup(d+grit*.005)];
           const gray=mix(245,shade[lookup(d+grit*.008)],a)+grit*(.7+4*a+3*(4*a*(1-a)));
-          pixels[i]=pixels[i+1]=pixels[i+2]=gray;pixels[i+3]=255;
+          const tint=rim[lookup(d+grit*.005)];
+          pixels[i]=mix(gray,212+grit*4,tint);
+          pixels[i+1]=mix(gray,127+grit*4,tint);
+          pixels[i+2]=mix(gray,75+grit*4,tint);pixels[i+3]=255;
         }
       }
       context.putImageData(data,0,0);
@@ -161,7 +172,10 @@
         const fill=mix(base,shade[lookup(internal)],warm);
         const grain=0.7+4.5*opacity+3.5*(4*opacity*(1-opacity));
         const gray=clamp(mix(paper,fill,opacity)+grit*grain,0,255);
-        pixels[i]=pixels[i+1]=pixels[i+2]=gray;pixels[i+3]=255;
+        const tint=warm*rim[lookup(dNorm+grit*.006)];
+        pixels[i]=mix(gray,212+grit*4,tint);
+        pixels[i+1]=mix(gray,127+grit*4,tint);
+        pixels[i+2]=mix(gray,75+grit*4,tint);pixels[i+3]=255;
       }
     }
     context.putImageData(data,0,0);

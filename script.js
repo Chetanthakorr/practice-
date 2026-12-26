@@ -24,6 +24,9 @@ document.querySelectorAll('.section-head h2').forEach(h=>{
   h.innerHTML=lines.map(line=>'<span class="section-line"><span>'+line+'</span></span>').join('');
 });
 
+
+
+
 const observe = new IntersectionObserver(entries => {
   for(const entry of entries) if (entry.isIntersecting) {
     entry.target.classList.add('in-view');
@@ -49,6 +52,7 @@ document.querySelectorAll('.reveal').forEach(el=>{
 document.querySelectorAll('.faq-list details').forEach(d=>d.addEventListener('toggle',()=>{
   if(d.open)document.querySelectorAll('.faq-list details').forEach(other=>{if(other!==d)other.open=false;});
 }));
+
 
 // The reference uses a three-card depth stack: all cards turn the same
 // way and separate diagonally upwards, with the leading image lower left.
@@ -134,3 +138,4 @@ if(!reduced){
  }),{threshold:.12});
  document.querySelectorAll('.service-row').forEach(row=>{row.classList.add('motion-pending');rowObserver.observe(row)});
 }
+
