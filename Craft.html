@@ -1,95 +1,260 @@
 <!doctype html>
 <html lang="en">
+
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f2f2f2"><meta name="description" content="Selected work from HolyKnot® — fewer projects, deeper work.">
-<title>Work — HolyKnot®</title>
-<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="work.css">
-<link rel="preload" href="assets/inter-regular.ttf" as="font" type="font/ttf" crossorigin>
-<script src="script.js" defer></script><script src="work.js" defer></script><link rel="stylesheet" href="project-detail.css"><script src="project-transition.js" defer></script>
-</head><body class="work-page">
-<header class="nav" id="nav">
-  <div class="nav-top"><a class="wordmark" href="index.html" aria-label="HolyKnot home">HolyKnot<sup>®</sup></a><button class="menu-toggle" aria-label="Open navigation" aria-controls="nav-panel" aria-expanded="false"><span></span><span></span><span></span><span></span></button></div>
-  <div class="nav-panel" id="nav-panel" inert>
-    <nav class="nav-links" aria-label="Main navigation">
-      <a href="index.html"><span>Home</span><span aria-hidden="true">Home</span></a><a href="Craft.html" aria-current="page"><span>Work</span><span aria-hidden="true">Work</span></a><a href="studio.html"><span>Studio</span><span aria-hidden="true">Studio</span></a><a href="blog.html"><span>Blog</span><span aria-hidden="true">Blog</span></a><a href="contact.html"><span>Contact</span><span aria-hidden="true">Contact</span></a>
-    </nav>
-    <div class="menu-meta"><div><p>Socials</p><a href="https://x.com/" target="_blank" rel="noreferrer">X</a><a href="https://facebook.com/" target="_blank" rel="noreferrer">Facebook</a><a href="https://instagram.com/" target="_blank" rel="noreferrer">Instagram</a></div><div><p>Contacts</p><a href="mailto:HolyKnot@gmail.com">HolyKnot@gmail.com</a><a href="tel:+919824200484">+91 9824200484</a></div></div>
-    <a class="button button-dark" href="contact.html#project-inquiry">Get a quote <span>↗</span></a>
-  </div>
-</header>
-<main>
-<div class="work-surface">
-  <section class="work-hero container" id="work">
-    <div class="work-grain grain-upper" aria-hidden="true"><video muted loop playsinline preload="auto" poster="assets/work/grain-upper.jpg"><source src="assets/work/grain-upper.webm" type="video/webm"></video></div>
-    <div class="work-grain grain-lower" aria-hidden="true"><video muted loop playsinline preload="auto" poster="assets/work/grain-lower.jpg"><source src="assets/work/grain-lower.webm" type="video/webm"></video></div>
-    <h1 class="work-hero-title"><span class="work-title-line"><span>Fewer projects</span></span><span class="work-title-line"><span>deeper work</span></span></h1>
-    <div class="work-hero-copy"><p class="work-year">2024-2026©</p><p>Every project here asked for something <br class="work-copy-break">we hadn't done yet. That's why we <br class="work-copy-break">took it.</p></div>
-    <a class="work-down" href="#all-projects" aria-label="Scroll to all projects"><span></span></a>
-  </section>
-  <section class="work-projects container" id="all-projects" aria-labelledby="work-title">
-    <div class="work-list-head"><h2 id="work-title"><span>All Projects</span></h2></div>
-    <div class="work-filters" role="search" aria-label="Filter projects">
-      <label class="work-category"><span class="sr-only">Category</span><select id="work-category" aria-label="Category"><option value="">Category</option><option>Naming</option><option>Campaign</option><option>Animation</option><option>Packaging</option><option>Toolkits</option><option>Social</option></select><svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="m3 5 4 4 4-4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></label>
-      <label class="work-search"><span class="sr-only">Search projects</span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="1.6"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><input id="work-search" type="search" placeholder="Search..." aria-label="Search projects" autocomplete="off"></label>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2f2f2">
+  <meta name="description" content="Selected work from HolyKnot® — fewer projects, deeper work.">
+  <title>Work — HolyKnot®</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="work.css">
+  <link rel="preload" href="assets/inter-regular.ttf" as="font" type="font/ttf" crossorigin>
+  <script src="script.js" defer></script>
+  <script src="work.js" defer></script>
+  <link rel="stylesheet" href="project-detail.css">
+  <script src="project-transition.js" defer></script>
+</head>
+
+<body class="work-page">
+  <header class="nav" id="nav">
+    <div class="nav-top"><a class="wordmark" href="index.html"
+        aria-label="HolyKnot home">HolyKnot<sup>®</sup></a><button class="menu-toggle" aria-label="Open navigation"
+        aria-controls="nav-panel" aria-expanded="false"><span></span><span></span><span></span><span></span></button>
     </div>
-    <div class="work-gallery" id="project-gallery">
-    <a class="work-card" href="project-mira.html" data-page-transition data-category="Campaign" data-search="Mira Eyewear Art Direction &amp; Photography 2025 Campaign" aria-label="View Mira Eyewear project">
-      <img src="assets/work/mira.jpg" alt="Portrait in oversized black eyewear against a high-key background" loading="eager" decoding="async">
-      <div class="work-card-caption"><h3>Mira Eyewear</h3><p>Art Direction &amp; Photography <span>·</span> 2025</p></div>
-      <span class="work-card-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 15 15 9M10 9h5v5M8 5H5v3M16 19h3v-3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-    </a>
-    <a class="work-card" href="project-neo.html" data-page-transition data-category="Toolkits Social" data-search="NeoYokoto Content Systems 2024 Toolkits Social" aria-label="View NeoYokoto project">
-      <img src="assets/work/neo.jpg" alt="Hooded figure working over a silver car with the bonnet raised" loading="eager" decoding="async">
-      <div class="work-card-caption"><h3>NeoYokoto</h3><p>Content Systems <span>·</span> 2024</p></div>
-      <span class="work-card-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 15 15 9M10 9h5v5M8 5H5v3M16 19h3v-3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-    </a>
-    <a class="work-card" href="project-meridian.html" data-page-transition data-category="Animation Campaign" data-search="Meridian Automotive Motion &amp; Film 2024 Animation Campaign" aria-label="View Meridian Automotive project">
-      <img src="assets/work/meridian.jpg" alt="Close-up of a silver sports car and its black wheel" loading="eager" decoding="async">
-      <div class="work-card-caption"><h3>Meridian Automotive</h3><p>Motion &amp; Film <span>·</span> 2024</p></div>
-      <span class="work-card-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 15 15 9M10 9h5v5M8 5H5v3M16 19h3v-3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-    </a>
-    <a class="work-card" href="project-pulse.html" data-page-transition data-category="Naming Animation Social" data-search="Pulse Club Brand Identity 2024 Naming Animation Social" aria-label="View Pulse Club project">
-      <img src="assets/work/pulse.jpg" alt="Black-and-white portrait wearing a black graphic shirt" loading="eager" decoding="async">
-      <div class="work-card-caption"><h3>Pulse Club</h3><p>Brand Identity <span>·</span> 2024</p></div>
-      <span class="work-card-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 15 15 9M10 9h5v5M8 5H5v3M16 19h3v-3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-    </a>
-    <a class="work-card" href="project-basalt.html" data-page-transition data-category="Campaign" data-search="Basalt Art Direction &amp; Photography 2025 Campaign" aria-label="View Basalt project">
-      <img src="assets/work/basalt.jpg" alt="Black-clad figure posing on a rocky landscape" loading="eager" decoding="async">
-      <div class="work-card-caption"><h3>Basalt</h3><p>Art Direction &amp; Photography <span>·</span> 2025</p></div>
-      <span class="work-card-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 15 15 9M10 9h5v5M8 5H5v3M16 19h3v-3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-    </a>
-    <a class="work-card" href="project-kano.html" data-page-transition data-category="Social Toolkits" data-search="Kano Content Systems 2026 Social Toolkits" aria-label="View Kano project">
-      <img src="assets/work/kano.jpg" alt="Cream handwritten Kano logotype across a monochrome photographic composition" loading="eager" decoding="async">
-      <div class="work-card-caption"><h3>Kano</h3><p>Content Systems <span>·</span> 2026</p></div>
-      <span class="work-card-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 15 15 9M10 9h5v5M8 5H5v3M16 19h3v-3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-    </a>
-    <a class="work-card" href="project-russells.html" data-page-transition data-category="Naming" data-search="Russells Brand Identity 2025 Naming" aria-label="View Russells project">
-      <img src="assets/work/russells.jpg" alt="Dimensional white geometric sign on a concrete facade" loading="eager" decoding="async">
-      <div class="work-card-caption"><h3>Russells</h3><p>Brand Identity <span>·</span> 2025</p></div>
-      <span class="work-card-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 15 15 9M10 9h5v5M8 5H5v3M16 19h3v-3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-    </a>
-    <a class="work-card" href="project-studio116.html" data-page-transition data-category="Packaging Toolkits" data-search="Studio 116 Content Systems 2025 Packaging Toolkits" aria-label="View Studio 116 project">
-      <img src="assets/work/studio116.jpg" alt="Four cylindrical packages in blue, orange, white and black against black" loading="eager" decoding="async">
-      <div class="work-card-caption"><h3>Studio 116</h3><p>Content Systems <span>·</span> 2025</p></div>
-      <span class="work-card-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 15 15 9M10 9h5v5M8 5H5v3M16 19h3v-3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-    </a>
+    <div class="nav-panel" id="nav-panel" inert>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html"><span>Home</span><span aria-hidden="true">Home</span></a><a href="Craft.html"
+          aria-current="page"><span>Work</span><span aria-hidden="true">Work</span></a><a
+          href="studio.html"><span>Studio</span><span aria-hidden="true">Studio</span></a><a
+          href="blog.html"><span>Blog</span><span aria-hidden="true">Blog</span></a><a
+          href="contact.html"><span>Contact</span><span aria-hidden="true">Contact</span></a>
+      </nav>
+      <div class="menu-meta">
+        <div>
+          <p>Socials</p><a href="https://x.com/" target="_blank" rel="noreferrer">X</a><a href="https://facebook.com/"
+            target="_blank" rel="noreferrer">Facebook</a><a href="https://instagram.com/" target="_blank"
+            rel="noreferrer">Instagram</a>
+        </div>
+        <div>
+          <p>Contacts</p><a href="mailto:HolyKnot@gmail.com">HolyKnot@gmail.com</a><a href="tel:+919824200484">+91
+            9824200484</a>
+        </div>
+      </div>
+      <a class="button button-dark" href="contact.html#project-inquiry">Get a quote <span>↗</span></a>
     </div>
-    <p class="work-empty" role="status" hidden>No matching projects. <button type="button" id="work-reset">Clear filters</button></p>
-    <p class="sr-only" aria-live="polite" id="work-status">8 projects</p>
-  </section>
-</div>
-<section class="journal dark-section" id="blog">
-  <div class="container">
-    <div class="section-head reveal"><span class="eyebrow">//&nbsp; Blog</span><h2 class="indented">Notes from us and<br>the studio</h2><a href="blog.html" class="button button-muted">View all <span>↗</span></a></div>
-    <div class="article-grid" id="articles">
-      <button class="article" data-journal-url="article.html?story=why-we-stopped-presenting-three-options"><img src="assets/blog-process.jpg" alt="Fashion design sketches and brand moodboard"><div class="article-head"><small>Process &nbsp; · &nbsp; Mar 18, 2025</small><h3>Why we stopped<br>presenting three<br>options</h3></div><div class="article-bottom"><p>One direction, built from the work that came before it.</p><span>↗</span></div></button>
-      <button class="article" data-journal-url="article.html?story=a-brand-is-an-identity-you-create"><img src="assets/blog-identity.jpg" alt="Monochrome fashion campaign portrait"><div class="article-head"><small>Identity &nbsp; · &nbsp; Jan 16, 2024</small><h3>A brand is an identity<br>you create</h3></div><div class="article-bottom"><p>What makes a brand feel like itself, beyond the logo.</p><span>↗</span></div></button>
+  </header>
+  <main>
+    <div class="work-surface">
+      <section class="work-hero container" id="work">
+        <div class="work-grain grain-upper" aria-hidden="true"><video muted loop playsinline preload="auto"
+            poster="assets/work/grain-upper.jpg">
+            <source src="assets/work/grain-upper.webm" type="video/webm">
+          </video></div>
+        <div class="work-grain grain-lower" aria-hidden="true"><video muted loop playsinline preload="auto"
+            poster="assets/work/grain-lower.jpg">
+            <source src="assets/work/grain-lower.webm" type="video/webm">
+          </video></div>
+        <h1 class="work-hero-title"><span class="work-title-line"><span>A body of work.
+            </span></span><span class="work-title-line"><span>A depth of thought.</span></span></h1>
+        <div class="work-hero-copy">
+          <p class="work-year">2024-2026©</p>
+          <p>A collection of work shaped by different ambitions, informed by research
+and realised through creative thinking. <br class="work-copy-break"> <br
+              class="work-copy-break"></p>
+        </div>
+        <a class="work-down" href="#all-projects" aria-label="Scroll to all projects"><span></span></a>
+      </section>
+      <section class="work-projects container" id="all-projects" aria-labelledby="work-title">
+        <div class="work-list-head">
+          <h2 id="work-title"><span>All Projects</span></h2>
+        </div>
+        <div class="work-filters" role="search" aria-label="Filter projects">
+          <label class="work-category"><span class="sr-only">Category</span><select id="work-category"
+              aria-label="Category">
+              <option value="">Category</option>
+              <option>Naming</option>
+              <option>Campaign</option>
+              <option>Animation</option>
+              <option>Packaging</option>
+              <option>Toolkits</option>
+              <option>Social</option>
+            </select><svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none">
+              <path d="m3 5 4 4 4-4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg></label>
+          <label class="work-search"><span class="sr-only">Search projects</span><svg width="17" height="17"
+              viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="1.6" />
+              <path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+            </svg><input id="work-search" type="search" placeholder="Search..." aria-label="Search projects"
+              autocomplete="off"></label>
+        </div>
+        <div class="work-gallery" id="project-gallery">
+          <a class="work-card" href="project-mira.html" data-page-transition data-category="Campaign"
+            data-search="Mira Eyewear Art Direction &amp; Photography 2025 Campaign"
+            aria-label="View Mira Eyewear project">
+            <img src="assets/work/mira.jpg" alt="Portrait in oversized black eyewear against a high-key background"
+              loading="eager" decoding="async">
+            <div class="work-card-caption">
+              <h3>Mira Eyewear</h3>
+              <p>Art Direction &amp; Photography <span>·</span> 2025</p>
+            </div>
+            <span class="work-card-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <path d="M9 15 15 9M10 9h5v5M8 5H5v3M16 19h3v-3" stroke="currentColor" stroke-width="1.4"
+                  stroke-linecap="round" stroke-linejoin="round" />
+              </svg></span>
+          </a>
+          <a class="work-card" href="project-neo.html" data-page-transition data-category="Toolkits Social"
+            data-search="NeoYokoto Content Systems 2024 Toolkits Social" aria-label="View NeoYokoto project">
+            <img src="assets/work/neo.jpg" alt="Hooded figure working over a silver car with the bonnet raised"
+              loading="eager" decoding="async">
+            <div class="work-card-caption">
+              <h3>NeoYokoto</h3>
+              <p>Content Systems <span>·</span> 2024</p>
+            </div>
+            <span class="work-card-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <path d="M9 15 15 9M10 9h5v5M8 5H5v3M16 19h3v-3" stroke="currentColor" stroke-width="1.4"
+                  stroke-linecap="round" stroke-linejoin="round" />
+              </svg></span>
+          </a>
+          <a class="work-card" href="project-meridian.html" data-page-transition data-category="Animation Campaign"
+            data-search="Meridian Automotive Motion &amp; Film 2024 Animation Campaign"
+            aria-label="View Meridian Automotive project">
+            <img src="assets/work/meridian.jpg" alt="Close-up of a silver sports car and its black wheel"
+              loading="eager" decoding="async">
+            <div class="work-card-caption">
+              <h3>Meridian Automotive</h3>
+              <p>Motion &amp; Film <span>·</span> 2024</p>
+            </div>
+            <span class="work-card-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <path d="M9 15 15 9M10 9h5v5M8 5H5v3M16 19h3v-3" stroke="currentColor" stroke-width="1.4"
+                  stroke-linecap="round" stroke-linejoin="round" />
+              </svg></span>
+          </a>
+          <a class="work-card" href="project-pulse.html" data-page-transition data-category="Naming Animation Social"
+            data-search="Pulse Club Brand Identity 2024 Naming Animation Social" aria-label="View Pulse Club project">
+            <img src="assets/work/pulse.jpg" alt="Black-and-white portrait wearing a black graphic shirt"
+              loading="eager" decoding="async">
+            <div class="work-card-caption">
+              <h3>Pulse Club</h3>
+              <p>Brand Identity <span>·</span> 2024</p>
+            </div>
+            <span class="work-card-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <path d="M9 15 15 9M10 9h5v5M8 5H5v3M16 19h3v-3" stroke="currentColor" stroke-width="1.4"
+                  stroke-linecap="round" stroke-linejoin="round" />
+              </svg></span>
+          </a>
+          <a class="work-card" href="project-basalt.html" data-page-transition data-category="Campaign"
+            data-search="Basalt Art Direction &amp; Photography 2025 Campaign" aria-label="View Basalt project">
+            <img src="assets/work/basalt.jpg" alt="Black-clad figure posing on a rocky landscape" loading="eager"
+              decoding="async">
+            <div class="work-card-caption">
+              <h3>Basalt</h3>
+              <p>Art Direction &amp; Photography <span>·</span> 2025</p>
+            </div>
+            <span class="work-card-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <path d="M9 15 15 9M10 9h5v5M8 5H5v3M16 19h3v-3" stroke="currentColor" stroke-width="1.4"
+                  stroke-linecap="round" stroke-linejoin="round" />
+              </svg></span>
+          </a>
+          <a class="work-card" href="project-kano.html" data-page-transition data-category="Social Toolkits"
+            data-search="Kano Content Systems 2026 Social Toolkits" aria-label="View Kano project">
+            <img src="assets/work/kano.jpg"
+              alt="Cream handwritten Kano logotype across a monochrome photographic composition" loading="eager"
+              decoding="async">
+            <div class="work-card-caption">
+              <h3>Kano</h3>
+              <p>Content Systems <span>·</span> 2026</p>
+            </div>
+            <span class="work-card-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <path d="M9 15 15 9M10 9h5v5M8 5H5v3M16 19h3v-3" stroke="currentColor" stroke-width="1.4"
+                  stroke-linecap="round" stroke-linejoin="round" />
+              </svg></span>
+          </a>
+          <a class="work-card" href="project-russells.html" data-page-transition data-category="Naming"
+            data-search="Russells Brand Identity 2025 Naming" aria-label="View Russells project">
+            <img src="assets/work/russells.jpg" alt="Dimensional white geometric sign on a concrete facade"
+              loading="eager" decoding="async">
+            <div class="work-card-caption">
+              <h3>Russells</h3>
+              <p>Brand Identity <span>·</span> 2025</p>
+            </div>
+            <span class="work-card-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <path d="M9 15 15 9M10 9h5v5M8 5H5v3M16 19h3v-3" stroke="currentColor" stroke-width="1.4"
+                  stroke-linecap="round" stroke-linejoin="round" />
+              </svg></span>
+          </a>
+          <a class="work-card" href="project-studio116.html" data-page-transition data-category="Packaging Toolkits"
+            data-search="Studio 116 Content Systems 2025 Packaging Toolkits" aria-label="View Studio 116 project">
+            <img src="assets/work/studio116.jpg"
+              alt="Four cylindrical packages in blue, orange, white and black against black" loading="eager"
+              decoding="async">
+            <div class="work-card-caption">
+              <h3>Studio 116</h3>
+              <p>Content Systems <span>·</span> 2025</p>
+            </div>
+            <span class="work-card-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <path d="M9 15 15 9M10 9h5v5M8 5H5v3M16 19h3v-3" stroke="currentColor" stroke-width="1.4"
+                  stroke-linecap="round" stroke-linejoin="round" />
+              </svg></span>
+          </a>
+        </div>
+        <p class="work-empty" role="status" hidden>No matching projects. <button type="button" id="work-reset">Clear
+            filters</button></p>
+        <p class="sr-only" aria-live="polite" id="work-status">8 projects</p>
+      </section>
     </div>
-    <div class="newsletter"><div class="newsletter-quote"><blockquote>“Whether it’s a new identity, a campaign shoot, or a brand film. It starts with one call.”</blockquote><div class="newsletter-author"><img src="assets/caprice.jpg" alt=""><div><p>Harshit Trivedi</p><small>Founder &amp; creative director · HolyKnot®</small></div></div></div><div class="newsletter-form"><h3>Newsletter</h3><form id="subscribe-form"><label><span class="sr-only">Name</span><input name="name" placeholder="Your Name" required></label><label><span class="sr-only">Email</span><input type="email" name="email" placeholder="Email" required></label><button class="button button-muted" type="submit">Subscribe <span>↗</span></button><p class="form-status" role="status"></p></form><small class="newsletter-note">Subscribe for launches, writing, and the occasional honest opinion. No trends.</small></div></div>
-  </div>
-</section>
- <footer class="footer light-section" id="contact">
+    <section class="journal dark-section" id="blog">
+      <div class="container">
+        <div class="section-head reveal"><span class="eyebrow">//&nbsp; Blog</span>
+          <h2 class="indented">Notes from us and<br>the studio</h2><a href="blog.html" class="button button-muted">View
+            all <span>↗</span></a>
+        </div>
+        <div class="article-grid" id="articles">
+          <button class="article" data-journal-url="article.html?story=why-we-stopped-presenting-three-options"><img
+              src="assets/blog-process.jpg" alt="Fashion design sketches and brand moodboard">
+            <div class="article-head"><small>Process &nbsp; · &nbsp; Mar 18, 2025</small>
+              <h3>Why we stopped<br>presenting three<br>options</h3>
+            </div>
+            <div class="article-bottom">
+              <p>One direction, built from the work that came before it.</p><span>↗</span>
+            </div>
+          </button>
+          <button class="article" data-journal-url="article.html?story=a-brand-is-an-identity-you-create"><img
+              src="assets/blog-identity.jpg" alt="Monochrome fashion campaign portrait">
+            <div class="article-head"><small>Identity &nbsp; · &nbsp; Jan 16, 2024</small>
+              <h3>A brand is an identity<br>you create</h3>
+            </div>
+            <div class="article-bottom">
+              <p>What makes a brand feel like itself, beyond the logo.</p><span>↗</span>
+            </div>
+          </button>
+        </div>
+        <div class="newsletter">
+          <div class="newsletter-quote">
+            <blockquote>“Whether it’s a new identity, a campaign shoot, or a brand film. It starts with one call.”
+            </blockquote>
+            <div class="newsletter-author"><img src="assets/caprice.jpg" alt="">
+              <div>
+                <p>Harshit Trivedi</p><small>Founder &amp; creative director · HolyKnot®</small>
+              </div>
+            </div>
+          </div>
+          <div class="newsletter-form">
+            <h3>Newsletter</h3>
+            <form id="subscribe-form"><label><span class="sr-only">Name</span><input name="name" placeholder="Your Name"
+                  required></label><label><span class="sr-only">Email</span><input type="email" name="email"
+                  placeholder="Email" required></label><button class="button button-muted" type="submit">Subscribe
+                <span>↗</span></button>
+              <p class="form-status" role="status"></p>
+            </form><small class="newsletter-note">Subscribe for launches, writing, and the occasional honest opinion. No
+              trends.</small>
+          </div>
+        </div>
+      </div>
+    </section>
+    <footer class="footer light-section" id="contact">
       <div class="container">
         <div class="footer-grid">
           <div class="footer-info">
@@ -97,9 +262,8 @@
             <div class="footer-email"><small>Start a conversation</small><a href="mailto:HolyKnotstudio@gmail.com">
                 HolyKnotstudio@gmail.com</a></div>
             <div class="footer-lower">
-              <div class="footer-address"><strong>India,Gujarat</strong>
-                <p>Ahmedabad<br>Gujarat<br></p><a
-                  href="tel:+919824200484">+91 9824200484</a>
+              <div class="footer-address"><strong>India, Gujarat</strong>
+                <p>Ahmedabad<br>Gujarat<br></p><a href="tel:+919824200484">+91 9824200484</a> <br><a>Based in India. Working worldwide.</a>
               </div>
               <div class="footer-links">
                 <div><small>Navigation</small><a href="#home">Home</a><a href="Craft.html">Work</a><a
@@ -111,12 +275,12 @@
             </div>
           </div>
           <div class="contact-form"><span class="wordmark"> HolyKnot<sup>®</sup></span>
-            <h3>Let us know about<br>your project</h3>
+            <h3>Let’s Tie <br>the Knot.</h3>
             <form id="contact-form"><label><span>Name</span><input name="name" placeholder="Your name"
                   required></label><label><span>Email</span><input type="email" name="email" placeholder="Email address"
                   required></label><label><span>Message</span><textarea name="message" rows="4"
-                  placeholder="Start typing here" required></textarea></label><button type="submit"
-                class="button button-light">Submit <span>↗</span></button>
+                  placeholder="Tell us a little about your project." required></textarea></label><button type="submit"
+                class="button button-light">Submit enquiry <span>↗</span></button>
               <p class="form-status" role="status"></p>
             </form>
           </div>
@@ -126,6 +290,15 @@
             data-detail="privacy">Privacy Policy</button><span>© 2026 HolyKnot®. All rights reserved.</span></div>
       </div>
     </footer>
-</main>
-<dialog class="detail-dialog" id="detail-dialog"><button class="close-dialog" aria-label="Close details">×</button><img id="detail-img" src="assets/mira.jpg" alt=""><div class="detail-body"><small id="detail-label"></small><h2 id="detail-title"></h2><p id="detail-copy"></p><a class="button button-dark" href="contact.html#project-inquiry" id="detail-action">Get a quote <span>↗</span></a></div></dialog>
-</body></html>
+  </main>
+  <dialog class="detail-dialog" id="detail-dialog"><button class="close-dialog"
+      aria-label="Close details">×</button><img id="detail-img" src="assets/mira.jpg" alt="">
+    <div class="detail-body"><small id="detail-label"></small>
+      <h2 id="detail-title"></h2>
+      <p id="detail-copy"></p><a class="button button-dark" href="contact.html#project-inquiry" id="detail-action">Get a
+        quote <span>↗</span></a>
+    </div>
+  </dialog>
+</body>
+
+</html>

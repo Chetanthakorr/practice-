@@ -18,8 +18,8 @@
 .home-page .hero-intro-wordmark > sup { font-size:.56em;align-self:flex-start;margin-top:.12em;margin-left:.055em;line-height:1.1; }
 .home-page .hero-intro-wordmark > * > span { display:block;will-change:transform,opacity; }
 .home-page .hero h1 {
-  position:absolute;top:29.15%;left:18%;width:64%;
-  font:400 clamp(56px,5vw,100px)/1.085 AltaInter,Arial,sans-serif;
+  position:absolute;top:29.15%;left:15%;width:70%;
+  font:400 clamp(56px,4.5vw,86px)/1.085 AltaInter,Arial,sans-serif;
   letter-spacing:-.062em;-webkit-text-stroke:.012em currentColor;
   color:#fff;mix-blend-mode:difference;z-index:2;
 }
@@ -38,7 +38,7 @@
 .home-page.hero-intro-active .hero-bottom > a { pointer-events:none; }
 html:has(.home-page.hero-intro-active) { overflow:hidden; }
 @media(max-width:1439px) {
-  .home-page .hero h1 { top:50%;transform:translateY(-65%);left:18%;width:64%;font-size:clamp(40px,5vw,70px);line-height:1.075; }
+  .home-page .hero h1 { top:50%;transform:translateY(-65%);left:15%;width:70%;font-size:clamp(40px,4.5vw,65px);line-height:1.075; }
   .home-page .hero-line:first-child {text-align:center;}
   .home-page .hero-bottom {left:10%;width:80%;grid-template-columns:1fr auto;font-size:clamp(14px,1.18vw,16px);}
   .home-page .hero-bottom > div:not(:nth-child(3)) { display:none; }
@@ -50,7 +50,7 @@ html:has(.home-page.hero-intro-active) { overflow:hidden; }
   .home-page .wordmark {font-size:21px;}
 }
 @media(max-width:1024px) {
- .home-page .hero h1 {left:18%;width:64%;font-size:clamp(40px,4.8vw,50px);}
+ .home-page .hero h1 {left:15%;width:70%;font-size:clamp(40px,4.3vw,48px);}
 }
 @media(max-width:700px) {
  .home-page .hero h1 {left:5%;width:90%;font-size:clamp(30px,9vw,48px);line-height:1.12;top:49%;transform:translateY(-60%);}
@@ -83,6 +83,6 @@ html:has(.home-page) {overflow-x:hidden;}
 
 /* Keep the three headline lines intact at wide desktop sizes. */
 @media(min-width:1440px){
- .home-page .hero h1 {left:18%;width:64%;font-size:clamp(56px,5vw,100px);}
+ .home-page .hero h1 {left:15%;width:70%;font-size:clamp(56px,4.5vw,86px);}
  .home-page .hero-line {white-space:nowrap;}
 }
