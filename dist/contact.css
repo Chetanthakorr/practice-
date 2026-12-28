@@ -6,7 +6,7 @@
 .contact-hero,.contact-main{display:grid;grid-template-columns:minmax(0,49.6fr) minmax(0,46.2fr);column-gap:3.9%}
 .contact-hero{align-items:end;padding-top:clamp(190px,14.4vw,278px);padding-bottom:clamp(65px,5.7vw,109px)}
 .contact-heading{align-self:end}
-.contact-eyebrow{color:#555;font-size:clamp(13px,.8vw,15.5px);margin-bottom:clamp(13px,.8vw,16px)}
+.contact-eyebrow{color:#D47F4B;font-size:clamp(13px,.8vw,15.5px);margin-bottom:clamp(13px,.8vw,16px)}
 .contact-title{font-family:AltaInter,Arial,sans-serif;font-size:clamp(64px,6.07vw,117px);font-weight:500;line-height:1.02;letter-spacing:-.065em;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
 .contact-title>span,.contact-line>span{display:block}
 .contact-quote{align-self:end;min-width:0}

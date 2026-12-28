@@ -127,12 +127,12 @@ textarea:focus-visible {
 .eyebrow {
   font-size: clamp(13px, .86vw, 17px);
   letter-spacing: -.02em;
-  color: #737373;
+  color: #D47F4B;
   white-space: nowrap
 }
 
 .dark-section .eyebrow {
-  color: #a4a4a4
+  color: #D47F4B
 }
 
 .section-head {
