@@ -1,0 +1,100 @@
+/* Motion additions are confined to the homepage. */
+.home-page [data-home-motion] {
+  opacity: 0;
+  translate: 0 26px;
+  transition: opacity .85s var(--ease), translate .85s var(--ease);
+}
+
+.home-page [data-home-motion].home-motion-visible,
+.home-page [data-home-motion]:focus-within {
+  opacity: 1;
+  translate: 0 0;
+}
+
+@media (min-width: 701px) {
+  .home-page .project-grid > [data-home-motion]:nth-child(2n),
+  .home-page .testimonial-grid > [data-home-motion]:nth-child(2n),
+  .home-page .article-grid > [data-home-motion]:nth-child(2n),
+  .home-page .pricing-grid > [data-home-motion]:nth-child(2n) {
+    transition-delay: .08s;
+  }
+}
+
+.home-page .project-card[data-home-motion] img {
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 1s var(--ease), transform .7s var(--ease);
+}
+
+.home-page .project-card.home-motion-visible img,
+.home-page .project-card:focus-within img {
+  clip-path: inset(0);
+}
+
+.home-page .nav .nav-panel {
+  display: block;
+  max-height: 0;
+  padding-block: 0;
+  opacity: 0;
+  visibility: hidden;
+  animation: none;
+  transition: max-height .58s var(--ease), padding .58s var(--ease),
+    opacity .24s ease, visibility 0s .58s;
+}
+
+.home-page .nav.open .nav-panel {
+  max-height: min(650px, 78vh);
+  padding-block: 14px 30px;
+  opacity: 1;
+  visibility: visible;
+  overflow-y: auto;
+  transition-delay: 0s;
+}
+
+.home-page .nav-panel .nav-links > a,
+.home-page .nav-panel .menu-meta {
+  opacity: 0;
+  translate: 0 12px;
+  transition: opacity .28s ease, translate .45s var(--ease);
+}
+
+.home-page .nav.open .nav-panel .nav-links > a,
+.home-page .nav.open .nav-panel .menu-meta {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.home-page .nav.open .nav-links > a:nth-child(2) { transition-delay: .04s; }
+.home-page .nav.open .nav-links > a:nth-child(3) { transition-delay: .08s; }
+.home-page .nav.open .nav-links > a:nth-child(4) { transition-delay: .12s; }
+.home-page .nav.open .nav-links > a:nth-child(5) { transition-delay: .16s; }
+.home-page .nav.open .menu-meta { transition-delay: .18s; }
+
+@supports selector(::details-content) {
+  .home-page .faq-list details {
+    interpolate-size: allow-keywords;
+  }
+  .home-page .faq-list details::details-content {
+    height: 0;
+    overflow: clip;
+    transition: height .4s var(--ease), content-visibility .4s allow-discrete;
+  }
+  .home-page .faq-list details[open]::details-content { height: auto; }
+}
+
+.home-page .button:active { transform: scale(.98); }
+
+@media (prefers-reduced-motion: reduce) {
+  .home-page [data-home-motion],
+  .home-page .project-card[data-home-motion] img {
+    opacity: 1;
+    translate: none;
+    clip-path: none;
+    transition: none;
+  }
+  .home-page .nav .nav-panel,
+  .home-page .nav-panel .nav-links > a,
+  .home-page .nav-panel .menu-meta,
+  .home-page .faq-list details::details-content {
+    transition: none;
+  }
+}

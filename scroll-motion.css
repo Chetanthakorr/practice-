@@ -1,0 +1,30 @@
+/* Lenis owns wheel and in-page scrolling while active. */
+html.lenis { scroll-behavior: auto !important; }
+
+.scroll-depth-image {
+  translate: 0 var(--scroll-drift, 0%);
+  scale: 1.06;
+}
+
+/* Extend the existing image masks without changing their layout boxes. */
+@media (prefers-reduced-motion: no-preference) {
+  .home-page .project-card[data-home-motion] img {
+    transition: clip-path 1s var(--ease), transform .7s var(--ease), scale 1s var(--ease);
+  }
+  .home-page .project-card[data-home-motion]:not(.home-motion-visible) img,
+  .work-ready .work-card.is-pending img,
+  .case-ready .case-gallery-row.is-pending .case-media img {
+    scale: 1.08;
+  }
+  .work-ready .work-card img {
+    transition: clip-path .8s cubic-bezier(.65, 0, .22, 1), transform .85s var(--ease), scale 1s var(--ease);
+  }
+  .case-ready .case-gallery-row .case-media img {
+    transition: scale 1s var(--ease);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  .scroll-depth-image { translate: none; scale: none; }
+}

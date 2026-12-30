@@ -21,6 +21,8 @@ for (const [i,p] of projects.entries()){
 <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="work.css"><link rel="stylesheet" href="project-detail.css"><link rel="stylesheet" href="holyknot-visual.css">
 <link rel="preload" href="assets/inter-regular.ttf" as="font" type="font/ttf" crossorigin>
 <script src="script.js" defer></script><script src="project-transition.js" defer></script><script src="project-detail.js" defer></script>
+<link rel="stylesheet" href="vendor/lenis/lenis.css"><link rel="stylesheet" href="scroll-motion.css">
+<script src="vendor/lenis/lenis.iife.js" defer></script><script src="vendor/gsap/gsap.min.js" defer></script><script src="vendor/gsap/ScrollTrigger.min.js" defer></script><script src="scroll-motion.js" defer></script>
 </head><body class="case-page" data-project="${p.slug}">
 ${header}
 <main><div class="case-surface">

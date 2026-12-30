@@ -10,6 +10,7 @@ const host=arg('--host')||'0.0.0.0';
 http.createServer(async (req,res)=>{
  try {
   const url=new URL(req.url,'http://localhost');
+  if (url.pathname === '/favicon.ico') {res.writeHead(204).end();return;}
   const relative=decodeURIComponent(url.pathname === '/' ? '/index.html' : url.pathname);
   const file=path.resolve(root,'.'+relative);
   if (!file.startsWith(root+path.sep)) {res.writeHead(403).end();return;}
