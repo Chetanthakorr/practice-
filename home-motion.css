@@ -1,3 +1,11 @@
+/* Align the results cards with the full height of the founder image. */
+@media (min-width: 701px) {
+  .home-page .results-grid > .founder { grid-column: 1; grid-row: 1 / span 3; }
+  .home-page .results-grid > .metric-return { grid-column: 2; grid-row: 1 / span 3; }
+  .home-page .results-grid > .brands { grid-column: 3; grid-row: 1; }
+  .home-page .results-grid > .metric-delivered { grid-column: 3; grid-row: 2 / span 2; }
+}
+
 /* Motion additions are confined to the homepage. */
 .home-page [data-home-motion] {
   opacity: 0;

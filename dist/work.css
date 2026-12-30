@@ -219,7 +219,7 @@
     position: relative;
     display: flex;
     align-items: center;
-    border: 1px solid transparent;
+    border: 1px solid var(--hk-accent);
     border-radius: 30px;
     transition: border-color .25s, background .25s
 }
@@ -227,7 +227,7 @@
 .work-category:hover,
 .work-category:focus-within,
 .work-search:focus-within {
-    border-color: #aaa;
+    border-color: var(--hk-accent);
     background: #f7f7f7
 }
 

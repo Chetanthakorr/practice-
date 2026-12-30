@@ -853,9 +853,10 @@ textarea:focus-visible {
 .results-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  grid-template-rows: clamp(100px, 9.5vw, 182px) clamp(225px, 19vw, 365px) clamp(95px, 9vw, 170px);
+  grid-template-rows: clamp(110px, 10.5vw, 210px) clamp(250px, 21vw, 400px) clamp(105px, 10vw, 190px);
   gap: 14px
 }
+
 
 .metric-card {
   border-radius: var(--tile);
@@ -1172,6 +1173,10 @@ textarea:focus-visible {
   font-variant-numeric: tabular-nums
 }
 
+.process-card .process-number.orange {
+  color: #D47F4B
+}
+
 .process-icon {
   flex-shrink: 0;
   display: block;
@@ -1313,6 +1318,10 @@ textarea:focus-visible {
   font-size: .25em;
   color: #919191;
   letter-spacing: -.04em
+}
+
+.rating.orange span {
+  color: inherit
 }
 
 .stars {
@@ -1479,7 +1488,13 @@ textarea:focus-visible {
 
 .faq-contact .button {
   width: min(100%, 265px);
-  margin-top: 20px
+  margin-top: 20px;
+  text-decoration: none !important
+}
+
+.faq-contact .button:hover,
+.faq-contact .button span {
+  text-decoration: none !important
 }
 
 .email-link {
@@ -1828,6 +1843,11 @@ textarea::placeholder {
   text-decoration: underline
 }
 
+.footer-email a:hover,
+.footer-address a:hover {
+  text-decoration: none
+}
+
 .contact-form {
   border-radius: var(--tile);
   background: var(--white);
@@ -2015,7 +2035,7 @@ textarea::placeholder {
   }
 
   .results-grid {
-    grid-template-rows: 120px 230px 100px
+    grid-template-rows: 140px 260px 115px
   }
 
   .avatars {
@@ -2482,6 +2502,22 @@ textarea::placeholder {
   }
 }
 
+.price-card:first-child > .button:hover,
+.price-card.project-price > .button:hover {
+  background: #D47F4B;
+  color: #fff
+}
+
+.price-card:first-child > .button:hover span,
+.price-card.project-price > .button:hover span {
+  color: #111
+}
+
+.button,
+.button:hover {
+  text-decoration: none
+}
+
 .nav-panel {
   display: block;
   max-height: 0;
@@ -2795,8 +2831,8 @@ textarea::placeholder {
 }
 
 .footer-email a {
-  border-bottom: 1px solid #999;
-  padding-bottom: 6px
+  border-bottom: 0;
+  padding-bottom: 0
 }
 
 .footer-lower {

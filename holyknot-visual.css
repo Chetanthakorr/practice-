@@ -79,6 +79,10 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
   text-decoration-color: var(--hk-small-accent);
   text-underline-offset: .2em;
 }
+.footer-email a, .footer-address a,
+.footer-email a:hover, .footer-address a:hover {
+  text-decoration: none;
+}
 .newsletter-form input:focus, .contact-main input:focus,
 .contact-main textarea:focus, .contact-main select:focus {
   border-color: var(--hk-accent);
