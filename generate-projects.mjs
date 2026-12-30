@@ -18,7 +18,7 @@ for (const [i,p] of projects.entries()){
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f2f2f2"><meta name="description" content="${escape(p.intro)}">
 <title>${escape(p.name)} — Alta®</title>
-<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="work.css"><link rel="stylesheet" href="project-detail.css">
+<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="work.css"><link rel="stylesheet" href="project-detail.css"><link rel="stylesheet" href="holyknot-visual.css">
 <link rel="preload" href="assets/inter-regular.ttf" as="font" type="font/ttf" crossorigin>
 <script src="script.js" defer></script><script src="project-transition.js" defer></script><script src="project-detail.js" defer></script>
 </head><body class="case-page" data-project="${p.slug}">

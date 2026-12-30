@@ -1,0 +1,89 @@
+/* HolyKnot visual guide, page 14. Load after the page styles.
+   These rules set typography and surface/text colors only. */
+:root {
+  --hk-canvas: #F3F3F3;
+  --hk-ink: #0D0D0D;
+  --hk-body: #525252;
+  --hk-on-dark: #BDBDBD;
+  --hk-accent: #E57B3E;
+  --hk-small-accent: #A64110;
+  --paper: var(--hk-canvas);
+  --ink: var(--hk-ink);
+  --dark: var(--hk-ink);
+}
+body {
+  color: var(--hk-ink);
+}
+
+/* Light surfaces: work, about, contact, shared light sections and footer. */
+.light-section, .work-surface, .studio-surface, .contact-surface,
+.case-surface, .blog-page .footer {
+  background-color: var(--hk-canvas);
+  color: var(--hk-ink);
+}
+.dark-section, .journal-surface, .blog-page {
+  background-color: var(--hk-ink);
+  color: var(--hk-canvas);
+}
+.newsletter, .journal-newsletter {
+  background-color: #191919;
+}
+.section-head > p, .studio-intro, .studio-metric p,
+.studio-process-list p, .team-bio, .approach-row p,
+.work-hero-copy, .about-caption, .contact-page .faq-list .answer p,
+.contact-page .faq-intro > p, .case-row-copy, .footer-address,
+.footer-email small, .footer-links small {
+  color: var(--hk-body);
+}
+.dark-section .section-head > p, .studio-cta-detail,
+.newsletter-form > p, .journal-hero-copy, .journal-card-preview p {
+  color: var(--hk-on-dark);
+}
+
+/* Keep the original page typography. This sheet supplies colors only. */
+.journal-title {color: var(--hk-canvas);}
+.work-hero-title {color: var(--hk-ink); mix-blend-mode: normal;}
+
+/* Accent is reserved for text and existing control states. */
+.hk-accent {color: var(--hk-accent);}
+.hk-accent-text, .about-caption, .studio-title-row small,
+.approach-row > span, .contact-eyebrow, .case-intro small {
+  color: var(--hk-small-accent);
+}
+.studio-num sub, .studio-cta-copy .hk-accent,
+.journal-label, .journal-slashes, .dark-section .eyebrow {
+  color: var(--hk-accent);
+}
+.studio-num {color: var(--hk-ink);}
+.blog-page .journal-label, .blog-page .journal-slashes {color: var(--hk-accent);}
+.choice input:checked + span {
+  background-color: var(--hk-accent);
+  color: var(--hk-ink);
+}
+.work-category, .work-category:focus-within, .work-search:focus-within {
+  border-bottom-color: var(--hk-accent);
+}
+.faq-list details[open] .plus {
+  background-color: var(--hk-accent);
+  color: var(--hk-ink);
+}
+input:focus-visible, textarea:focus-visible, select:focus-visible,
+button:focus-visible, a:focus-visible, summary:focus-visible {
+  outline-color: var(--hk-small-accent);
+}
+.dark-section :focus-visible, .blog-page :focus-visible {
+  outline-color: var(--hk-accent);
+}
+.footer-email a, .footer-address a, .faq-contact a, .contact-details a {
+  text-decoration: underline;
+  text-decoration-color: var(--hk-small-accent);
+  text-underline-offset: .2em;
+}
+.newsletter-form input:focus, .contact-main input:focus,
+.contact-main textarea:focus, .contact-main select:focus {
+  border-color: var(--hk-accent);
+}
+.newsletter-quote blockquote::before, .contact-quote-mark {
+  color: var(--hk-accent);
+}
+

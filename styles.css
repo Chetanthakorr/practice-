@@ -124,6 +124,15 @@ textarea:focus-visible {
   padding-top: clamp(100px, 13vw, 245px)
 }
 
+
+.high {
+  display: inline-block;
+  position: relative;
+  font-weight: 1000;
+  /* color: #D47F4B; */
+  letter-spacing: -.02em
+}
+
 .eyebrow {
   font-size: clamp(13px, .86vw, 17px);
   letter-spacing: -.02em;
@@ -188,6 +197,7 @@ textarea:focus-visible {
 .button span {
   font-size: 1.15em;
   display: inline-block;
+  color: #D47F4B;
   transition: transform .35s var(--ease)
 }
 
@@ -361,6 +371,8 @@ textarea:focus-visible {
   transform: translateY(-100%)
 }
 
+
+
 .menu-meta {
   display: grid;
   grid-template-columns: 1fr 1.3fr;
@@ -368,6 +380,27 @@ textarea:focus-visible {
   font-size: clamp(12px, .8vw, 16px);
   margin: clamp(25px, 2.8vw, 54px) 0 23px;
   color: #555
+}
+
+
+/* .ONETEXT{
+  display: block;
+  font-weight: 400; 
+  font-size: clamp(12px, .8vw, 16px); 
+  color: #555
+} */
+
+
+.orange {
+  color: #D47F4B
+}
+
+.newl{
+  /* display: block; */
+  /* margin-top: 8px; */
+  font-weight: 400; 
+  /* font-size: clamp(12px, .8vw, 16px); */
+  /* color: #555 */
 }
 
 .menu-meta a,
@@ -524,6 +557,7 @@ textarea:focus-visible {
   display: block;
   overflow: hidden;
   padding-bottom: .015em
+  font-weight: 400;
 }
 
 .hero-line:nth-child(2) {
@@ -763,7 +797,7 @@ textarea:focus-visible {
 .project-arrow {
   background: var(--white);
   border-radius: 12px;
-  color: #111;
+  color: #D47F4B;
   display: grid;
   place-items: center;
   width: 40px;
@@ -795,6 +829,10 @@ textarea:focus-visible {
   gap: 5%;
   color: var(--ink);
   font-size: clamp(15px, 1.05vw, 20px)
+}
+
+.project-more > span:last-child {
+  color: #D47F4B
 }
 
 .project-more:before {
@@ -1024,6 +1062,10 @@ textarea:focus-visible {
   line-height: 1;
   color: #757575;
   letter-spacing: -.065em
+}
+
+.services .service-number {
+  color: #D47F4B
 }
 
 .service-copy {
@@ -1471,6 +1513,7 @@ textarea:focus-visible {
   gap: 20px;
   padding: clamp(23px, 2.25vw, 43px) 10px;
   cursor: pointer;
+  color: #D47F4B;
   font-size: clamp(17px, 1.5vw, 29px);
   letter-spacing: -.035em;
   line-height: 1.2
@@ -1622,7 +1665,7 @@ textarea:focus-visible {
   height: 40px;
   border-radius: 11px;
   background: white;
-  color: #111
+  color: #D47F4B
 }
 
 .article:hover .article-bottom,
@@ -2514,8 +2557,8 @@ textarea::placeholder {
   font-size: clamp(13px, 1.05vw, 20px);
   letter-spacing: -.03em;
   padding: 8px 14px;
-  background: #f1f1f1;
-  color: #777;
+  background: #D47F4B;
+  color: white;
   border-radius: 12px;
   line-height: 1
 }

@@ -41,9 +41,9 @@
 .stamp-fold{position:absolute;right:8%;bottom:5%;width:0;height:0;background:linear-gradient(135deg,#f7f7f7,#fff 35%,#b0b0b0 77%);clip-path:polygon(100% 0,100% 100%,0 100%);filter:drop-shadow(2px 3px 1px #0004);transition:width .45s var(--ease),height .45s var(--ease);transform:rotate(-13deg)}
 .studio-stamp:hover .stamp-fold,.studio-stamp:focus-visible .stamp-fold{width:70%;height:71%}
 .studio-stamp:hover img,.studio-stamp:focus-visible img{transform:rotate(-3deg)}
-.studio-clock{display:flex;align-items:center;justify-content:center;gap:22px;color:#888;margin-bottom:2.55vw;font-size:clamp(16px,1.08vw,23px)}
-.clock-face{width:30px;height:30px;border:1px solid #999;border-radius:50%;display:block;position:relative}
-.clock-face i,.clock-face b{position:absolute;left:50%;top:50%;height:40%;width:1px;background:#999;transform-origin:top}
+.studio-clock{display:flex;align-items:center;justify-content:center;gap:22px;color:#D47F4B;margin-bottom:2.55vw;font-size:clamp(16px,1.08vw,23px)}
+.clock-face{width:30px;height:30px;border:1px solid #D47F4B;border-radius:50%;display:block;position:relative}
+.clock-face i,.clock-face b{position:absolute;left:50%;top:50%;height:40%;width:1px;background:#D47F4B;transform-origin:top}
 .clock-face i{transform:rotate(180deg)}.clock-face b{height:28%;transform:rotate(-62deg)}
 .studio-clock>span:last-child{border-left:1px solid #ccc;padding-left:22px}
 .studio-display{font-size:var(--studio-display);font-weight:500;line-height:1.02;letter-spacing:-.065em}

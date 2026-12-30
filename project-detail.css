@@ -41,7 +41,7 @@
 .case-next-label{display:block;font-size:clamp(14px,1.03vw,20px);margin-bottom:clamp(16px,1.32vw,25px)}
 .case-next-header>div{display:flex;justify-content:space-between;gap:22px;align-items:flex-end}
 .case-view-all{display:flex;align-items:center;justify-content:space-between;gap:clamp(20px,4vw,76px);padding:13px 0;border-bottom:1px solid #aaa;min-width:clamp(90px,9vw,170px);line-height:1.15;font-size:clamp(14px,1.02vw,20px)}
-.case-view-all span{transition:transform .35s var(--ease)}
+.case-view-all span{color:#D47F4B;transition:transform .35s var(--ease)}
 .case-view-all:hover span{transform:translate(3px,-3px)}
 .case-page .case-next .work-card-caption{translate:none}
 .case-page .case-next .work-card-caption p,.case-page .case-next .work-card-icon{opacity:1;transform:none}
