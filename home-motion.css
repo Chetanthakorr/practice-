@@ -1,9 +1,9 @@
 /* Align the results cards with the full height of the founder image. */
 @media (min-width: 701px) {
   .home-page .results-grid > .founder { grid-column: 1; grid-row: 1 / span 3; }
-  .home-page .results-grid > .metric-return { grid-column: 2; grid-row: 1 / span 3; }
+  .home-page .results-grid > .metric-return { grid-column: 2; grid-row: 1 / span 2; }
   .home-page .results-grid > .brands { grid-column: 3; grid-row: 1; }
-  .home-page .results-grid > .metric-delivered { grid-column: 3; grid-row: 2 / span 2; }
+  .home-page .results-grid > .metric-delivered { grid-column: 3; grid-row: 2; }
 }
 
 /* Motion additions are confined to the homepage. */
@@ -106,3 +106,96 @@
     transition: none;
   }
 }
+/* Restore the original three-row results layout, including the tools strip. */
+@media (min-width: 701px) {
+  .home-page .results-grid {
+    grid-template-rows: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr);
+    aspect-ratio: 2.6;
+    min-height: 365px;
+    gap: clamp(6px, .5vw, 10px);
+  }
+  .home-page .results-grid > .metric-return { grid-column: 2; grid-row: 1 / span 2; }
+  .home-page .results-grid > .metric-delivered { grid-column: 3; grid-row: 2; }
+  .home-page .results-grid > .tools { grid-column: 2 / 4; grid-row: 3; }
+}
+.home-page .results-grid > .tools {
+  --tool-size: clamp(54px, 5.2vw, 96px);
+  --tool-gap: clamp(16px, 2vw, 38px);
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: clamp(12px, 1.4vw, 26px);
+  min-width: 0;
+  padding: clamp(12px, 1.65vw, 30px);
+  background: var(--white);
+  color: var(--ink);
+  font-size: clamp(15px, 1.05vw, 20px);
+  overflow: hidden;
+}
+.home-page .tools .tools-label {
+  flex: 0 0 12%;
+  white-space: nowrap;
+  font-weight: 400;
+}
+.home-page .tools-window {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  padding-block: 3px;
+}
+.home-page .tools-window:focus-visible {
+  outline: 2px solid #999;
+  outline-offset: -2px;
+  border-radius: 8px;
+}
+.home-page .tools-track {
+  display: flex;
+  width: max-content;
+  animation: tools-loop 30s linear infinite;
+}
+.home-page .tools-group {
+  display: flex;
+  flex: none;
+  gap: var(--tool-gap);
+  padding-right: var(--tool-gap);
+}
+.home-page .tools .tool-tile {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--tool-size);
+  aspect-ratio: 1;
+  background: #fff;
+  border-radius: clamp(13px, 1.1vw, 22px);
+  box-shadow: 0 1px 3px #0000000c;
+}
+.home-page .tool-tile img {
+  width: 42%;
+  height: 42%;
+  object-fit: contain;
+}
+.home-page .tools-window:hover .tools-track {
+  animation-play-state: paused;
+}
+@keyframes tools-loop {
+  to { transform: translateX(-25%); }
+}
+@media (max-width: 700px) {
+  .home-page .results-grid > .tools {
+    --tool-size: 58px;
+    --tool-gap: 16px;
+    gap: 14px;
+    padding: 15px;
+  }
+  .home-page .tools .tools-label { flex-basis: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-page .tools-track { animation: none; }
+  .home-page .tools-window { overflow-x: auto; }
+  .home-page .tools-group[aria-hidden="true"] { display: none; }
+}
+
+/* Keyboard users can stop and scroll through the unique tool tiles. */
+.home-page .tools-window:focus-within { overflow-x: auto; }
+.home-page .tools-window:focus-within .tools-track { animation: none; }
+.home-page .tools-window:focus-within .tools-group[aria-hidden="true"] { display: none; }

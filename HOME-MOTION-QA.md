@@ -28,3 +28,15 @@ Added scroll entrances for client labels and logos, project cards, studio introd
 ## Remaining limitations
 
 Live timing was estimated visually. Mobile behavior was tested in local Chrome viewport emulation. External links and email submission were not sent or opened during automated tests. Other pages remain unmodified and await individual inspection and testing.
+
+## 2026-12-31 - Restore homepage Our tools row
+
+- Reinstated the commented-out tools strip and the missing closing results-grid tag in `index.html`.
+- Made the founder card span three rows; the two metrics stop above the shared tools strip. Restored desktop proportions, consistent gaps, padding and rounded cards in `home-motion.css`.
+- Added locally drawn Figma, Linear, Framer, Raycast, Notion and Vercel logo approximations under `assets/tools/`. Preserved all existing HolyKnot text and accent colors.
+- CSS marquee repeats seamlessly, pauses on hover, and offers manually scrollable unique items on keyboard focus or reduced motion. No new dependencies.
+- Compared the live reference in Chrome with the localhost preview and visually verified desktop and 440px device emulation. The existing photo and typography are retained; the recreated icons and spacing are visual approximations, not original source assets.
+
+## 2026-12-31 — homepage calibration
+
+See HOME-COMPARISON.md for baseline and manual verification. Homepage Lenis wheel duration is now 1.15s and multiplier 1; inner pages retain 1.9s and 0.75. No duplicate Lenis instance or additional dependency. The current headless suite could not connect to Chrome's debug endpoint; manual viewport checks are recorded separately from the earlier QA runs.

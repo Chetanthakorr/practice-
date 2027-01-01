@@ -27,10 +27,12 @@ document.querySelectorAll('.section-head h2').forEach(h=>{
 
 
 
-const observe = new IntersectionObserver(entries => {
-  for(const entry of entries) if (entry.isIntersecting) {
-    entry.target.classList.add('in-view');
-    const counter=entry.target.querySelector('[data-count]');
+const pendingInnerReveals = new Set();
+const innerRevealFallback = body.matches('.studio-page,.contact-page,.blog-page:not(.article-page)');
+function revealTarget(target) {
+    if(target.classList.contains('in-view')){pendingInnerReveals.delete(target);observe.unobserve(target);return;}
+    target.classList.add('in-view');
+    const counter=target.querySelector('[data-count]');
     if(counter && !reduced){
       const end=Number(counter.dataset.count);
       const steps=Array.from({length:Math.floor(end/10)+1},(_,i)=>i*10);
@@ -43,12 +45,34 @@ const observe = new IntersectionObserver(entries => {
         strip.style.transform='translateY(-'+((steps.length-1)/steps.length*100)+'%)';
       }));
     }
-    observe.unobserve(entry.target);
-  }
+    pendingInnerReveals.delete(target);
+    observe.unobserve(target);
+}
+const observe = new IntersectionObserver(entries => {
+  for(const entry of entries) if (entry.isIntersecting) revealTarget(entry.target);
 }, {threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>{
-  if (!body.classList.contains('studio-page') || !el.closest('.studio-surface, .studio-cta')) observe.observe(el);
+  if (!body.classList.contains('studio-page') || !el.closest('.studio-surface, .studio-cta')) {
+    observe.observe(el);
+    if(innerRevealFallback)pendingInnerReveals.add(el);
+  }
 });
+// Fast scrolling, anchor jumps and keyboard focus can skip an observer threshold.
+// Keep the normal entrance timing, but never leave passed content hidden.
+if(innerRevealFallback){
+  let revealFrame=0;
+  const revealPassed=()=>{
+    revealFrame=0;
+    for(const target of pendingInnerReveals)if(target.getBoundingClientRect().bottom<=0)revealTarget(target);
+  };
+  const scheduleReveal=()=>{if(pendingInnerReveals.size&&!revealFrame)revealFrame=requestAnimationFrame(revealPassed);};
+  window.addEventListener('scroll',scheduleReveal,{passive:true});
+  window.addEventListener('pageshow',scheduleReveal);
+  document.addEventListener('focusin',event=>{
+    for(const target of pendingInnerReveals)if(target.contains(event.target))revealTarget(target);
+  });
+  scheduleReveal();
+}
 document.querySelectorAll('.faq-list details').forEach(d=>d.addEventListener('toggle',()=>{
   if(d.open)document.querySelectorAll('.faq-list details').forEach(other=>{if(other!==d)other.open=false;});
 }));
@@ -104,7 +128,19 @@ const details={
 const dialog=document.getElementById('detail-dialog');
 let lastTrigger;
 document.querySelectorAll('[data-detail]').forEach(btn=>btn.addEventListener('click',()=>{
-  const data=details[btn.dataset.detail];if(!data)return;
+  let data=details[btn.dataset.detail];if(!data)return;
+  if(body.classList.contains('home-page') && btn.dataset.detail==='founder') {
+    data={...data,title:btn.querySelector('strong').textContent,label:'HolyKnot / Studio',copy:btn.querySelector('small').textContent};
+  }
+  if(body.classList.contains('contact-page') && btn.dataset.detail==='founder') {
+    const caption=btn.closest('.contact-portrait')?.querySelector('figcaption');
+    if(caption) data={...data,title:caption.querySelector('strong').textContent,
+      label:'HolyKnot / Studio',copy:caption.querySelector('span').textContent};
+  }
+  // The policy text still requires owner approval; only correct the brand label
+  // on the three audited pages.
+  if(body.matches('.studio-page,.contact-page,.blog-page:not(.article-page)') &&
+     ['privacy','terms'].includes(btn.dataset.detail)) data={...data,label:'HolyKnot'};
   lastTrigger=btn;
   document.getElementById('detail-title').textContent=data.title;
   document.getElementById('detail-label').textContent=btn.dataset.detailLabel || data.label;
@@ -125,12 +161,13 @@ function emailForm(form,subject,content) {
   const status=form.querySelector('.form-status');
   status.textContent='Your draft is ready in your email app. Send it there to complete your request.';
   const link=document.createElement('a');
-  link.href='mailto:altastudio@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(content);
+  const recipient=document.querySelector('.footer-email a[href^="mailto:"]')?.getAttribute('href');
+  link.href=(recipient || 'mailto:altastudio@gmail.com')+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(content);
   link.click();
 }
 contact.addEventListener('submit',e=>{e.preventDefault();const f=new FormData(contact);emailForm(contact,'Project inquiry — '+f.get('name'),'Name: '+f.get('name')+'\nEmail: '+f.get('email')+'\n\n'+f.get('message'));});
 const subscribe=document.getElementById('subscribe-form');
-subscribe?.addEventListener('submit',e=>{e.preventDefault();const f=new FormData(subscribe);emailForm(subscribe,'Alta newsletter subscription request','Please subscribe me to the Alta newsletter.\n\nName: '+f.get('name')+'\nEmail: '+f.get('email'));});
+subscribe?.addEventListener('submit',e=>{e.preventDefault();const f=new FormData(subscribe);const brand='HolyKnot';emailForm(subscribe,brand+' newsletter subscription request','Please subscribe me to the '+brand+' newsletter.\n\nName: '+f.get('name')+'\nEmail: '+f.get('email'));});
 
 if(!reduced){
  const rowObserver=new IntersectionObserver(entries=>entries.forEach(e=>{

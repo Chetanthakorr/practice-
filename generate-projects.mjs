@@ -5,7 +5,7 @@ const home=await readFile(new URL('./index.html',import.meta.url),'utf8');
 const header=work.match(/<header class="nav"[\s\S]*?<\/header>/)[0].replace('aria-current="page"','aria-current="location"');
 const footer=work.match(/<footer class="footer[\s\S]*?<\/footer>/)[0].replace('aria-current="page"','aria-current="location"');
 const dialog=work.match(/<dialog[\s\S]*?<\/dialog>/)[0];
-const faq=home.match(/<div class="faq container section-space" id="faq">[\s\S]*?(?=<\/section>)/)[0];
+const faq=home.replace(/<!--[\s\S]*?-->/g,'').match(/<div class="faq container section-space" id="faq">[\s\S]*?(?=<\/section>)/)[0];
 const escape=(value)=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const img=(media,loading='lazy')=>`<img src="assets/${escape(media.src)}" alt="${escape(media.alt)}" loading="${loading}" decoding="async" style="--media-position:${media.position};--media-zoom:${media.zoom}">`;
 const marker=(n,title)=>`<div class="case-marker case-reveal"><span>(${n})</span><h2>${title}</h2></div>`;
@@ -21,7 +21,7 @@ for (const [i,p] of projects.entries()){
 <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="work.css"><link rel="stylesheet" href="project-detail.css"><link rel="stylesheet" href="holyknot-visual.css">
 <link rel="preload" href="assets/inter-regular.ttf" as="font" type="font/ttf" crossorigin>
 <script src="script.js" defer></script><script src="project-transition.js" defer></script><script src="project-detail.js" defer></script>
-<link rel="stylesheet" href="vendor/lenis/lenis.css"><link rel="stylesheet" href="scroll-motion.css">
+<link rel="stylesheet" href="vendor/lenis/lenis.css"><link rel="stylesheet" href="scroll-motion.css"><link rel="stylesheet" href="inner-calibration.css">
 <script src="vendor/lenis/lenis.iife.js" defer></script><script src="vendor/gsap/gsap.min.js" defer></script><script src="vendor/gsap/ScrollTrigger.min.js" defer></script><script src="scroll-motion.js" defer></script>
 </head><body class="case-page" data-project="${p.slug}">
 ${header}

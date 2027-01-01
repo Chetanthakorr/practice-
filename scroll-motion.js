@@ -24,8 +24,8 @@ function start() {
   active = true;
   gsap.registerPlugin(ScrollTrigger);
   lenis = new Lenis({
-    duration: 1.1,
-    easing: t => Math.min(1, 1.001 - 2 ** (-10 * t)),
+    duration: 1.15,
+    easing: t => 1 - (1 - t) ** 3,
     smoothWheel: true, wheelMultiplier: 1, touchMultiplier: 1.2,
     syncTouch: false, autoRaf: false,
     prevent: node => node.matches('.nav-panel, dialog, .studio-client-window')
@@ -107,7 +107,7 @@ function onAnchor(event) {
     catch { location.hash = url.hash; }
   }
   const keyboard = event.detail === 0;
-  lenis.scrollTo(target, {onComplete: () => {
+  lenis.scrollTo(target, {duration: 1.15, onComplete: () => {
     if (keyboard && !target.closest('[inert]')) {
       const hadTabindex = target.hasAttribute('tabindex');
       if (!hadTabindex) target.setAttribute('tabindex', '-1');

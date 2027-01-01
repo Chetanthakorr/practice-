@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>HolyKnot local three-page QA</title>
+<style>
+body{font:14px system-ui;margin:0;background:#202124;color:#fff}header{position:sticky;top:0;background:#202124;padding:10px;z-index:2}button,select{font:inherit;padding:6px}#stage{position:relative;margin:0 auto;overflow:hidden;background:#ddd}iframe{position:absolute;top:0;left:0;border:0;transform-origin:top left;background:#fff}pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:12px}#status{font-weight:600;margin-left:12px}#summary{height:130px;overflow:auto}
+</style>
+<header><button id="start">Run all 15 checks</button> <button id="stop">Stop after current check</button><span id="status">Ready</span><br><label>Review page <select id="page"><option>about-us.html</option><option>blog.html</option><option>contact.html</option></select></label> <label>Viewport <select id="size"><option>1920x1080</option><option>1440x900</option><option>1366x768</option><option>768x1024</option><option>390x844</option></select></label> <button id="review">Open preview</button> <label>Section <select id="section"></select></label><button id="jump">Go</button></header>
+<div id="summary"><pre id="report"></pre></div><div id="stage"><iframe id="frame" title="Local preview"></iframe></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), frame=$('frame'), stage=$('stage'), report=$('report'), status=$('status');
+const pages=['about-us.html','blog.html','contact.html'],sizes=[[1920,1080],[1440,900],[1366,768],[768,1024],[390,844]];
+const wait=ms=>new Promise(r=>setTimeout(r,ms)); let halted=false,running=false;
+function fit(w,h){const scale=Math.min((innerWidth-20)/w,(innerHeight-230)/h,1);frame.style.width=w+'px';frame.style.height=h+'px';frame.style.transform='scale('+scale+')';stage.style.width=w*scale+'px';stage.style.height=h*scale+'px'}
+async function open(page,w,h){fit(w,h);await new Promise((res,rej)=>{const timeout=setTimeout(()=>rej(Error('load timeout')),15000);frame.onload=()=>{clearTimeout(timeout);res()};frame.src='../'+page+'?localqa='+Date.now()});const win=frame.contentWindow,doc=frame.contentDocument;await doc.fonts.ready;return {win,doc}}
+function sections(doc){return [...doc.querySelectorAll('header.nav, main section, main .faq, footer.footer')].filter(e=>!e.closest('template')&&e.getBoundingClientRect().height>0)}
+function name(e){return e.id||e.classList[0]||e.tagName.toLowerCase()}
+function log(s){report.textContent+=s+'\n';$('summary').scrollTop=$('summary').scrollHeight}
+function describe(e){return e.tagName.toLowerCase()+'.'+(typeof e.className==='string'?e.className.split(' ').slice(0,2).join('.'):'')}
+function scroll(win,y){win.scrollTo({top:y,behavior:'instant'})}
+function rendered(win,e){for(let node=e;node&&node.nodeType===1;node=node.parentElement){const s=win.getComputedStyle(node);if(s.display==='none'||s.visibility==='hidden'||+s.opacity<.05)return false}return true}
+function populate(doc){$('section').replaceChildren(...sections(doc).map((e,i)=>new Option(name(e),i)))}
+async function run(page,w,h){
+ const {win,doc}=await open(page,w,h), issues=[],warnings=[], checks=[];
+ const check=(good,label)=>{(good?checks:issues).push(label)};
+ const errors=[];win.addEventListener('error',e=>errors.push(e.message||'resource error'));win.addEventListener('unhandledrejection',e=>errors.push(String(e.reason)));
+ await wait(4200);
+ check(win.innerWidth===w&&win.innerHeight===h,'exact viewport '+win.innerWidth+'x'+win.innerHeight);
+ const sec=sections(doc);populate(doc); const sub=[...doc.querySelectorAll('.studio-metrics,.studio-statement,.studio-gallery-pair,.studio-process-list,.studio-process-photos,.team-row,.approach-row,.journal-tile,.journal .article-grid,.newsletter,.journal-newsletter,.inquiry-group,.inquiry-project,.inquiry-submit,.contact-information,.faq-list,.footer-grid,.footer-mark,.footer-bottom')].filter(e=>e.getBoundingClientRect().height>0);
+ const visited=new Set();
+ const docHeight=()=>doc.documentElement.scrollHeight;
+ for(let y=0;;y+=Math.round(h*.82)){
+  scroll(win,Math.min(y,docHeight()-h));await wait(85);
+  for(const e of [...sec,...sub]){const r=e.getBoundingClientRect();if(r.top<h&&r.bottom>0)visited.add(e)}
+  if(y>=docHeight()-h)break;
+ }
+ await wait(1600);
+ check(sec.every(e=>visited.has(e)),'header-to-footer '+sec.length+' sections'); check(sub.every(e=>visited.has(e)),'all '+sub.length+' component blocks visited');
+ check(Math.abs(win.scrollY-(docHeight()-h))<5,'footer reached');
+ const viewport=doc.documentElement.clientWidth;check(doc.documentElement.scrollWidth<=viewport+2,'no document horizontal overflow ('+doc.documentElement.scrollWidth+'/'+viewport+')');
+ const broken=[...doc.images].filter(e=>!e.complete||!e.naturalWidth).map(e=>e.getAttribute('src'));
+ check(!broken.length,'images loaded'+(broken.length?': '+broken.join(', '):''));
+ const bad=win.performance.getEntriesByType('resource').filter(e=>e.responseStatus>=400).map(e=>e.name);
+ check(!bad.length,'resource response status'+(bad.length?': '+bad.join(', '):''));
+ check(!errors.length,'runtime errors after load'+(errors.length?': '+errors.join(', '):''));
+ const controls=[...doc.querySelectorAll('main h1, main h2, main h3, main input:not([type=checkbox]):not([type=radio]), main textarea, footer h2, footer input, footer textarea, .footer-mark, .newsletter-form, .journal-tile, .contact-portrait, .team-row')].filter(e=>!e.closest('[hidden],.sr-only')&&e.getBoundingClientRect().width>0);
+ const outside=controls.filter(e=>{const r=e.getBoundingClientRect();return r.left< -3||r.right>viewport+3}).map(describe);
+ check(!outside.length,'key element bounds'+(outside.length?': '+outside.join(', '):''));
+ const hidden=controls.filter(e=>!rendered(win,e)).map(describe);
+ check(!hidden.length,'key content revealed'+(hidden.length?': '+hidden.join(', '):''));
+ const clips=controls.filter(e=>{const s=win.getComputedStyle(e);return /hidden|clip/.test(s.overflowX)&&e.scrollWidth>e.clientWidth+4&&!e.matches('.journal-tile')}).map(e=>describe(e)+' '+e.scrollWidth+'/'+e.clientWidth);
+ if(clips.length)warnings.push('possible content clipping: '+clips.join(', '));
+ const toggle=doc.querySelector('.menu-toggle'),panel=doc.querySelector('#nav-panel');toggle.click();await wait(260);check(toggle.getAttribute('aria-expanded')==='true'&&!panel.inert,'menu opens');
+ doc.dispatchEvent(new win.KeyboardEvent('keydown',{key:'Escape',bubbles:true}));await wait(260);check(toggle.getAttribute('aria-expanded')==='false'&&panel.inert,'menu Escape closes');
+ const privacy=doc.querySelector('footer [data-detail="privacy"]'),dialog=doc.querySelector('#detail-dialog');privacy.click();await wait(120);check(dialog.open,'privacy modal opens');check(doc.querySelector('#detail-label').textContent==='HolyKnot','privacy brand label');dialog.querySelector('.close-dialog').click();await wait(120);check(!dialog.open,'privacy modal closes');
+ for(const id of ['subscribe-form','contact-form']){const f=doc.getElementById(id);check(!!f&&!f.checkValidity(),id+' blank validation')}
+ if(page==='about-us.html'){
+  check(doc.querySelectorAll('.studio-metric').length===6,'all six metrics');
+  const carousel=doc.querySelector('.studio-client-window');carousel.scrollLeft=carousel.scrollWidth;await wait(150);check(carousel.scrollLeft>0,'client strip scrolls');
+ }
+ if(page==='blog.html'){
+  const cards=[...doc.querySelectorAll('.journal-tile')];check(cards.length===6&&cards.every(e=>e.querySelector('a[href*="article.html?story="]')),'six linked blog cards');
+  const rect=cards[0].getBoundingClientRect(),rect2=cards[1].getBoundingClientRect();
+  check(w>850?Math.abs(rect.top-rect2.top)<3:rect2.top>=rect.bottom,'card grid responsive');
+ }
+ if(page==='contact.html'){
+  const f=doc.querySelector('#project-inquiry');check(!f.checkValidity(),'blank inquiry validation');
+  const radios=[...f.querySelectorAll('[name=type]')],services=[...f.querySelectorAll('[name=service]')];radios[0].click();radios[1].click();check(radios.filter(e=>e.checked).length===1&&radios[1].checked,'exclusive engagement');
+  services[0].click();services[1].click();check(services[0].checked&&services[1].checked,'multi-service selection');
+  const portrait=doc.querySelector('.contact-portrait'),form=doc.querySelector('.contact-right'),r=portrait.getBoundingClientRect(),frect=form.getBoundingClientRect();
+  check(w<=1024?frect.top>=r.bottom-2:Math.abs(frect.top-r.top)<3,'portrait/inquiry responsive placement');
+  const faq=[...doc.querySelectorAll('.faq-list details')];faq[0].querySelector('summary').click();await wait(100);faq[1].querySelector('summary').click();await wait(400);check(!faq[0].open&&faq[1].open,'exclusive FAQ switching');
+  doc.querySelector('.contact-portrait-plus').click();await wait(150);check(dialog.open,'founder modal opens');check(doc.querySelector('#detail-title').textContent===doc.querySelector('.contact-portrait figcaption strong').textContent,'founder modal matches page');check(doc.querySelector('#detail-copy').textContent===doc.querySelector('.contact-portrait figcaption span').textContent,'founder role matches page');check(doc.querySelector('.contact-title').scrollWidth<=doc.querySelector('.contact-title').clientWidth+4,'contact title wrapper fits');dialog.querySelector('.close-dialog').click();
+ }
+ log(page+' '+w+'x'+h+': '+checks.length+' checks passed; '+issues.length+' failures; '+sec.length+' sections / '+sub.length+' component blocks | '+sec.map(name).join(' > '));
+ issues.forEach(s=>log('  FAIL: '+s));warnings.forEach(s=>log('  REVIEW: '+s));
+ return issues.length;
+}
+$('start').onclick=async()=>{if(running)return;running=true;halted=false;report.textContent='';let failures=0,count=0;for(const page of pages){for(const [w,h] of sizes){if(halted)break;status.textContent='Testing '+page+' '+w+'x'+h+' ('+(count+1)+'/15)';try{failures+=await run(page,w,h)}catch(e){failures++;log('ERROR '+page+' '+w+'x'+h+': '+e.message)}count++}if(halted)break}status.textContent='Finished '+count+'/15; '+failures+' failures';running=false};
+$('stop').onclick=()=>halted=true;
+$('review').onclick=async()=>{if(running)return;const [w,h]=$('size').value.split('x').map(Number);const {doc}=await open($('page').value,w,h);populate(doc);status.textContent='Review mode'};
+$('jump').onclick=()=>{if(running)return;const e=sections(frame.contentDocument)[+$('section').value];if(e)e.scrollIntoView({behavior:'instant',block:'start'})};
+</script></html>

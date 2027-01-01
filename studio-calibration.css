@@ -1,0 +1,198 @@
+/* Studio page proportions. The reference uses a wide canvas, a narrow
+   editorial column and staggered portraits. Keep all existing content. */
+@media (min-width: 1025px) {
+  .studio-page {
+    --gutter: clamp(40px, calc(6.25vw - 40px), 80px);
+    --studio-display: clamp(56px, 5.625vw, 112px);
+    --team-photo-width: calc(25vw - var(--gutter) / 2);
+  }
+
+  .studio-page .about-title h1 {
+    font-size: var(--studio-display);
+    line-height: 1.0556;
+    letter-spacing: -.03em;
+    font-weight: 500;
+    -webkit-text-stroke: .008em currentColor;
+  }
+
+  .studio-page .studio-opening .process-film > img {
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .studio-page .studio-metrics {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 24px;
+    margin-top: clamp(48px, 5.9vw, 120px);
+  }
+
+  .studio-page .studio-num {
+    font-size: clamp(42px, 5.25vw, 104px);
+    letter-spacing: -.06em;
+  }
+
+  .studio-page .studio-display {
+    font-family: AltaInter, Arial, sans-serif;
+    letter-spacing: -.03em;
+    line-height: 1.07;
+  }
+
+  .studio-page .studio-process .section-head {
+    grid-template-columns: 25% 50% 25%;
+  }
+
+  .studio-page .studio-process .section-head h2 {
+    font-family: AltaInter, Arial, sans-serif;
+    font-size: clamp(40px, 3.75vw, 72px);
+    line-height: 1.167;
+    letter-spacing: -.03em;
+    font-weight: 500;
+  }
+
+  /* Both portrait sizes stay identical. Alternating rows end at the
+     container edge, including when the copy is unusually long. */
+  .studio-page .team-row {
+    width: 75%;
+    margin: 0 0 clamp(80px, 9vw, 170px) 25%;
+    grid-template-columns: var(--team-photo-width) minmax(0, 1fr);
+    gap: clamp(32px, 3.2vw, 64px);
+    align-items: center;
+    min-height: 0;
+  }
+
+  .studio-page .team-row:nth-child(even),
+  .studio-page .team-row.team-offset {
+    width: 62%;
+    margin-left: 38%;
+  }
+
+  .studio-page .team-visual,
+  .studio-page .team-name {
+    min-width: 0;
+  }
+
+  .studio-page .team-photo {
+    aspect-ratio: 435 / 602;
+  }
+
+  .studio-page .team-name h3 {
+    font-family: AltaInter, Arial, sans-serif;
+    font-size: clamp(26px, 2.2vw, 43px);
+    font-weight: 500;
+    letter-spacing: -.03em;
+  }
+
+  .studio-page .team-bio {
+    max-width: 52ch;
+  }
+
+  .studio-page .studio-approach {
+    padding-top: clamp(80px, 7vw, 135px);
+  }
+
+  .studio-page .studio-cta-copy h2 {
+    line-height: 1.07;
+    letter-spacing: -.03em;
+  }
+
+  /* Shared journal and footer follow the same proportions as Work. */
+  .studio-page .journal {
+    padding-top: clamp(100px, 12.2vw, 234px);
+    padding-bottom: clamp(80px, 8.9vw, 171px);
+  }
+
+  .studio-page .journal .section-head {
+    grid-template-columns: 29.5% 45.5% 25%;
+    margin-bottom: clamp(80px, 10.6vw, 204px);
+  }
+
+  .studio-page .journal .section-head h2 {
+    font-family: AltaInter, Arial, sans-serif;
+    font-size: clamp(40px, 3.75vw, 72px);
+    line-height: 1.167;
+    letter-spacing: -.02em;
+    font-weight: 500;
+  }
+
+  .studio-page .article-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(16px, 1.875vw, 36px);
+  }
+
+  .studio-page .article {
+    height: auto;
+    aspect-ratio: 1.875;
+  }
+
+  .studio-page .article-head {
+    top: auto;
+    bottom: 13%;
+    left: 2%;
+  }
+
+  .studio-page .article-bottom {
+    left: 2%;
+    right: 2%;
+    bottom: 4%;
+    opacity: 1;
+    transform: none;
+  }
+
+  .studio-page .newsletter {
+    margin-top: clamp(96px, 16.875vw, 324px);
+    padding: clamp(20px, 1.6vw, 31px);
+  }
+
+  .studio-page .footer {
+    padding-top: clamp(90px, 8.9vw, 171px);
+  }
+
+  .studio-page .footer-grid {
+    display: block;
+    padding-bottom: 0;
+  }
+
+  .studio-page .footer-info h2 {
+    font-family: AltaInter, Arial, sans-serif;
+    font-size: clamp(70px, 7.5vw, 144px);
+    line-height: 1.042;
+    font-weight: 500;
+    letter-spacing: -.03em;
+  }
+
+  .studio-page .footer-lower {
+    grid-template-columns: 28% 40%;
+    margin-top: clamp(40px, 5vw, 96px);
+  }
+
+  .studio-page .contact-form {
+    max-width: none;
+    margin-top: clamp(48px, 5vw, 96px);
+  }
+
+  .studio-page .footer-mark {
+    margin-top: clamp(60px, 7vw, 134px);
+    font-family: AltaInter, Arial, sans-serif;
+    font-size: 17.3vw;
+    line-height: .9;
+    letter-spacing: -.065em;
+    overflow: hidden;
+  }
+}
+
+@media (min-width: 701px) and (max-width: 1024px) {
+  .studio-page .team-row {
+    width: 78%;
+    margin-left: 22%;
+    grid-template-columns: minmax(0, 38%) minmax(0, 1fr);
+    gap: 3vw;
+    min-height: 0;
+  }
+
+  .studio-page .team-row:nth-child(even),
+  .studio-page .team-row.team-offset {
+    width: 67%;
+    margin-left: 33%;
+    grid-template-columns: minmax(0, 44.24%) minmax(0, 1fr);
+  }
+}

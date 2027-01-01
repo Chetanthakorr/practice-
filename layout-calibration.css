@@ -1,0 +1,112 @@
+/* Homepage-only calibration. Preserve existing assets, copy, palette and interactions. */
+.home-page .hero h1 {
+  font-family: AltaInter, Arial, sans-serif;
+  font-weight: 500;
+  letter-spacing: -.03em;
+  line-height: 1.075;
+  -webkit-text-stroke: .008em currentColor;
+}
+.home-page .hero .high { display: inline; font-weight: inherit; letter-spacing: inherit; }
+.home-page .hero-line { white-space: nowrap; }
+.home-page .hero-line:first-child,
+.home-page .hero-line:nth-child(3) { text-align: center; }
+.home-page .hero-line:nth-child(2) { text-align: right; padding-right: 8%; }
+.home-page .section-head h2,
+.home-page .faq-intro h2,
+.home-page .footer-info h2 {
+  font-family: AltaInter, Arial, sans-serif;
+  letter-spacing: -.025em;
+}
+.home-page .section-head h2,
+.home-page .section-head.big h2 { font-weight: 500; -webkit-text-stroke: .012em currentColor; }
+.home-page .section-head.big h2 { -webkit-text-stroke: .008em currentColor; }
+.home-page .logo-card { border-radius: var(--tile); }
+.home-page .number { display: flex; align-items: flex-end; gap: .035em; }
+.home-page .number .roll-window { width: 1.14em; padding-right: 0; }
+.home-page .number sub { position: static; line-height: 1; margin-bottom: .055em; }
+.home-page .service-copy p { color: #aaa; }
+.home-page .faq-list summary { color: var(--ink); font-size: clamp(17px, 1.35vw, 26px); }
+.home-page .faq-list summary:hover,
+.home-page .faq-list details[open] summary { color: #a65329; }
+.home-page .faq-list .plus {
+  width: clamp(32px, 2.55vw, 48px);
+  height: clamp(32px, 2.55vw, 48px);
+  border: 1px solid #d8d8d8;
+  border-radius: 50%;
+}
+.home-page .project-price { border: 1px solid var(--ink); }
+.home-page .newsletter-form { transform: none; }
+.home-page .newsletter-form .upno,
+.home-page .newsletter-form .upte { justify-content: flex-start; text-align: left; margin-bottom: 0; }
+.home-page .newsletter-form h3 { margin-bottom: 12px; font-size: clamp(28px, 3.1vw, 59px); font-weight: 500; line-height: 1.1; }
+.home-page .newsletter-form h4 { margin-bottom: 24px; }
+.home-page .hero-intro-wordmark { font-size: clamp(46px, 6.95vw, 138px); }
+
+@media (min-width: 1025px) {
+  .home-page {
+    --gutter: clamp(42px, 4.2vw, 81px);
+    --heading: clamp(44px, 4vw, 78px);
+    --big: clamp(62px, 5.7vw, 112px);
+  }
+  .home-page .hero h1 {
+    top: 52%; left: 15%; width: 70%;
+    transform: translateY(-50%);
+    font-size: clamp(48px, 5.65vw, 110px);
+  }
+  .home-page .hero-line:nth-child(2) { padding-right: 13%; }
+  .home-page .hero-bottom {
+    left: var(--gutter);
+    width: calc(100% - 2 * var(--gutter));
+    bottom: clamp(12px, 1.4vh, 24px);
+    grid-template-columns: 26% 26% 26% 16% 6%;
+    font-size: clamp(12px, .95vw, 18px);
+  }
+  .home-page .hero-bottom > div:not(:nth-child(3)) { display: block; }
+  .home-page .hero-bottom > a { grid-column: 5; grid-row: 1; justify-self: end; }
+  .home-page .work-section { padding-top: clamp(80px, 8.4vw, 160px); padding-bottom: clamp(85px, 8.4vw, 160px); }
+  .home-page .work .section-head,
+  .home-page .results .section-head,
+  .home-page .services .section-head,
+  .home-page .studio .section-head,
+  .home-page .pricing .section-head,
+  .home-page .testimonials .section-head,
+  .home-page .journal .section-head { grid-template-columns: 25% 50% 25%; }
+  .home-page .section-head h2 { line-height: 1.136; }
+  .home-page .section-head.big h2 { line-height: 1.0714; letter-spacing: -.03em; }
+  .home-page .section-head h2.indented .section-line:first-child > span { text-indent: 1.25ch; }
+  .home-page .service-row { height: auto; min-height: clamp(300px, 27.5vw, 525px); }
+  .home-page .service-copy { padding-left: 15.5%; padding-block: 24px; }
+  .home-page .service-row.reverse .service-copy { padding-left: 0; }
+  .home-page .studio-intro {
+    margin-left: 25%; width: 50%;
+    display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    align-items: end; gap: clamp(24px, 3vw, 56px);
+  }
+  .home-page .studio-intro p { font-size: clamp(15px, 1vw, 19px); line-height: 1.45; }
+  .home-page .studio-intro .button { margin-top: 0; justify-self: end; width: min(100%, 270px); }
+  .home-page .process-film { aspect-ratio: 2.3; }
+  .home-page .testimonial-grid { gap: clamp(14px, 1.4vw, 26px); }
+  .home-page .quote-card blockquote { font-size: clamp(24px, 2.1vw, 42px); line-height: 1.2; letter-spacing: -.025em; }
+  .home-page .button { min-height: clamp(46px, 3.2vw, 60px); padding: 12px 20px; }
+  .home-page .faq-intro h2,
+  .home-page .footer-info h2 {
+    font-size: clamp(56px, 6vw, 115px);
+    font-weight: 500; line-height: 1.04; letter-spacing: -.03em;
+  }
+  .home-page .faq-contact { margin-top: clamp(40px, 3.2vw, 64px); }
+  .home-page .faq-list summary { padding: clamp(20px, 2.45vw, 46px) 12px; }
+  .home-page .journal .section-head > .button,
+  .home-page .newsletter-form .button { width: min(100%, clamp(190px, 14.2vw, 268px)); }
+  .home-page .article { height: clamp(360px, 42vw, 800px); }
+  .home-page .contact-form { max-width: min(100%, clamp(260px, 23.5vw, 420px)); }
+}
+@media (min-width: 701px) and (max-width: 1024px) {
+  .home-page .hero h1 { font-size: clamp(39px, 5.65vw, 58px); }
+  .home-page .studio-intro { width: 70%; margin-left: 25%; }
+}
+@media (max-width: 700px) {
+  .home-page .hero h1 { font-size: clamp(25px, 7.4vw, 44px); }
+  .home-page .faq-intro h2 { font-size: clamp(49px, 12vw, 70px); }
+  .home-page .footer-info h2 { font-size: clamp(40px, 11vw, 52px); }
+  .home-page .faq-list summary { padding-block: 20px; }
+}

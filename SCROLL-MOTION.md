@@ -4,7 +4,7 @@ All pages load the shared `scroll-motion.js` and `scroll-motion.css`. Existing p
 
 ## Behavior
 
-- Lenis smooths wheel input. Touch gestures and keyboard scrolling remain native.
+- Lenis smooths wheel input over 1.9 seconds with cubic ease-out and a 0.75 wheel multiplier. Same-page links use a 1.15-second transition. Touch gestures and keyboard scrolling remain native.
 - GSAP's ticker drives Lenis, and Lenis scroll events update ScrollTrigger.
 - Existing project image masks gain a subtle scale transition. Desktop project imagery receives a bounded depth shift.
 - Inner-page footer elements and article excerpts reveal as they enter the viewport.
@@ -20,3 +20,7 @@ GSAP and ScrollTrigger 3.15.1 are the official [distribution files](https://gith
 ## Verification
 
 Run `node qa-scroll.mjs` with Chrome installed. Set `CHROME_PATH` if Chrome is installed elsewhere. The test covers all HTML pages, wheel interpolation, responsive widths, reduced motion, menus, hash history, fixed navigation and touch scrolling. Run `npm run build` to generate the static `dist/` output.
+
+## Homepage calibration (2026-12-31)
+
+All pages now use 1.15s wheel duration and multiplier 1 following the inner-page calibration. There is still one Lenis instance per document, controlled by GSAP ticker, with the same reduced-motion and native-touch behavior.

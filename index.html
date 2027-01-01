@@ -17,6 +17,7 @@
   <script src="project-transition.js" defer></script>
   <link rel="stylesheet" href="holyknot-visual.css">
   <link rel="stylesheet" href="home-motion.css">
+  <link rel="stylesheet" href="layout-calibration.css">
   <script src="home-motion.js" defer></script>
 <link rel="stylesheet" href="vendor/lenis/lenis.css"><link rel="stylesheet" href="scroll-motion.css"><script src="vendor/lenis/lenis.iife.js" defer></script><script src="vendor/gsap/gsap.min.js" defer></script><script src="vendor/gsap/ScrollTrigger.min.js" defer></script><script src="scroll-motion.js" defer></script>
 </head>
@@ -56,27 +57,13 @@
     <section class="hero" id="home">
       <canvas id="wave" aria-hidden="true"></canvas>
       <div class="hero-intro-wordmark" aria-hidden="true">
-        <span><span>A</span></span><span><span>l</span></span><span><span>t</span></span><span><span>a</span></span><sup><span>®</span></sup>
+        <span><span>H</span></span><span><span>o</span></span><span><span>l</span></span><span><span>y</span></span><span><span>K</span></span><span><span>n</span></span><span><span>o</span></span><span><span>t</span></span><sup><span>&reg;</span></sup>
       </div>
-      <h1><span class="hero-line"><span>
-        
-        
-        
-        
-        Creating distinctive brands,</span></span><span class="hero-line"><span>bound by
-            a creative
-
-            <div class="high">
-
-
-              Knot.
-            </div>
-
-
-
-
-
-          </span></span><span class="hero-line"><span></span></span></h1>
+      <h1>
+        <span class="hero-line"><span>Creating distinctive</span></span>
+        <span class="hero-line"><span>brands, bound by</span></span>
+        <span class="hero-line"><span>a creative <span class="high">Knot.</span></span></span>
+      </h1>
       <div class="hero-bottom container">
         <div><strong>Who we are</strong><span>Independent creative agency</span></div>
         <div><strong>What we do</strong><span>Strategy, branding & design
@@ -163,18 +150,7 @@
       </section>
       <section class="results container section-space" id="results">
         <div class="section-head reveal"><span class="eyebrow">//&nbsp; The HolyKnot Difference</span>
-          <h2 class="indented"><br>
-
-
-            <div class="newl">
-              
-              
-              Good design is seen.<br>
-            </div>
-            Great design<br>
-
-
-            is <span class="orange">remembered.</span></h2>
+          <h2 class="indented">Good design is seen.<br>Great design<br>is <span class="orange">remembered.</span></h2>
 
           
 
@@ -205,15 +181,52 @@
               <p>Projects Delivered</p>
             </div>
           </div>
-          <!-- <div class="tools" aria-label="Creative tools"><span>✳</span><span>F<span
-                class="tool-dot">.</span></span><span>Ps</span><span>Ai</span><span>▲</span><span>✴</span></div>
-        </div> -->
+          <div class="tools" aria-labelledby="tools-title">
+            <span class="tools-label" id="tools-title">Our tools</span>
+            <div class="tools-window" tabindex="0" aria-label="Creative tools carousel">
+              <div class="tools-track">
+              <div class="tools-group" role="list" aria-label="Creative tools">
+                <span class="tool-tile" role="listitem"><img src="assets/tools/figma.svg" alt="Figma" width="40" height="40"></span>
+                <span class="tool-tile" role="listitem"><img src="assets/tools/linear.svg" alt="Linear" width="40" height="40"></span>
+                <span class="tool-tile" role="listitem"><img src="assets/tools/framer.svg" alt="Framer" width="40" height="40"></span>
+                <span class="tool-tile" role="listitem"><img src="assets/tools/raycast.svg" alt="Raycast" width="40" height="40"></span>
+                <span class="tool-tile" role="listitem"><img src="assets/tools/notion.svg" alt="Notion" width="40" height="40"></span>
+                <span class="tool-tile" role="listitem"><img src="assets/tools/vercel.svg" alt="Vercel" width="40" height="40"></span>
+              </div>
+              <div class="tools-group" aria-hidden="true">
+                <span class="tool-tile"><img src="assets/tools/figma.svg" alt="" width="40" height="40"></span>
+                <span class="tool-tile"><img src="assets/tools/linear.svg" alt="" width="40" height="40"></span>
+                <span class="tool-tile"><img src="assets/tools/framer.svg" alt="" width="40" height="40"></span>
+                <span class="tool-tile"><img src="assets/tools/raycast.svg" alt="" width="40" height="40"></span>
+                <span class="tool-tile"><img src="assets/tools/notion.svg" alt="" width="40" height="40"></span>
+                <span class="tool-tile"><img src="assets/tools/vercel.svg" alt="" width="40" height="40"></span>
+              </div>
+              <div class="tools-group" aria-hidden="true">
+                <span class="tool-tile"><img src="assets/tools/figma.svg" alt="" width="40" height="40"></span>
+                <span class="tool-tile"><img src="assets/tools/linear.svg" alt="" width="40" height="40"></span>
+                <span class="tool-tile"><img src="assets/tools/framer.svg" alt="" width="40" height="40"></span>
+                <span class="tool-tile"><img src="assets/tools/raycast.svg" alt="" width="40" height="40"></span>
+                <span class="tool-tile"><img src="assets/tools/notion.svg" alt="" width="40" height="40"></span>
+                <span class="tool-tile"><img src="assets/tools/vercel.svg" alt="" width="40" height="40"></span>
+              </div>
+              <div class="tools-group" aria-hidden="true">
+                <span class="tool-tile"><img src="assets/tools/figma.svg" alt="" width="40" height="40"></span>
+                <span class="tool-tile"><img src="assets/tools/linear.svg" alt="" width="40" height="40"></span>
+                <span class="tool-tile"><img src="assets/tools/framer.svg" alt="" width="40" height="40"></span>
+                <span class="tool-tile"><img src="assets/tools/raycast.svg" alt="" width="40" height="40"></span>
+                <span class="tool-tile"><img src="assets/tools/notion.svg" alt="" width="40" height="40"></span>
+                <span class="tool-tile"><img src="assets/tools/vercel.svg" alt="" width="40" height="40"></span>
+              </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </section>
     </div>
     <section class="services dark-section" id="services">
       <div class="container">
         <div class="section-head big reveal"><span class="eyebrow">//&nbsp; What we do</span>
-          <h2 class="indented">Our services<br> </h2><span></span>
+          <h2 class="indented">Our services</h2><span></span>
         </div>
         <!-- <div class="service-list">
       <article class="service-row"><span class="service-number">01</span><button type="button" class="service-stack" aria-label="Brand identity artwork: expand three images" aria-expanded="false"><img class="stack-back" src="assets/brand-back.jpg" alt=""><img class="stack-mid" src="assets/brand-mid.jpg" alt=""><img class="stack-front" src="assets/brand-front.jpg" alt="Brand identity artwork"></button><div class="service-copy"><h3>Brand Strategy & Consultancy</h3><p>Strategy, naming, and visual systems — the rules a brand runs on, not just a logo.</p></div></article>

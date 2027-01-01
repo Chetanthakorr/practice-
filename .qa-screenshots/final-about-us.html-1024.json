@@ -1,0 +1,157 @@
+{
+  "page": "about-us.html",
+  "width": 1024,
+  "viewport": [
+    1024,
+    768
+  ],
+  "scrollWidth": 1009,
+  "headings": [
+    {
+      "text": "About HolyKnot",
+      "x": 41,
+      "y": 312,
+      "w": 499,
+      "h": 80,
+      "size": "75.776px",
+      "weight": "400",
+      "line": "77.2915px",
+      "font": "AltaInter, Arial, sans-serif"
+    },
+    {
+      "text": "We value the freedom to experiment ",
+      "x": 245,
+      "y": 1275,
+      "w": 667,
+      "h": 107,
+      "size": "29px",
+      "weight": "500",
+      "line": "35.67px",
+      "font": "Arial, Helvetica, sans-serif"
+    },
+    {
+      "text": "Our studio",
+      "x": 41,
+      "y": 1881,
+      "w": 927,
+      "h": 65,
+      "size": "61.44px",
+      "weight": "500",
+      "line": "62.6688px",
+      "font": "Arial, Helvetica, sans-serif"
+    },
+    {
+      "text": "The process behind the\nwork",
+      "x": 245,
+      "y": 2950,
+      "w": 723,
+      "h": 122,
+      "size": "54.272px",
+      "weight": "500",
+      "line": "60.7846px",
+      "font": "Arial, Helvetica, sans-serif"
+    },
+    {
+      "text": "Our Team",
+      "x": 245,
+      "y": 5271,
+      "w": 723,
+      "h": 66,
+      "size": "64.512px",
+      "weight": "500",
+      "line": "65.8022px",
+      "font": "Arial, Helvetica, sans-serif"
+    },
+    {
+      "text": "A partnership in practice.",
+      "x": 245,
+      "y": 6723,
+      "w": 723,
+      "h": 66,
+      "size": "64.512px",
+      "weight": "500",
+      "line": "65.8022px",
+      "font": "Arial, Helvetica, sans-serif"
+    },
+    {
+      "text": "Let’s give your\nnext chapter a\ncrea",
+      "x": 245,
+      "y": 7850,
+      "w": 723,
+      "h": 209,
+      "size": "61.44px",
+      "weight": "500",
+      "line": "68.8128px",
+      "font": "Arial, Helvetica, sans-serif"
+    },
+    {
+      "text": "Ideas worth getting\ntied up in.",
+      "x": 245,
+      "y": 8450,
+      "w": 538,
+      "h": 122,
+      "size": "54.272px",
+      "weight": "600",
+      "line": "60.7846px",
+      "font": "Arial, Helvetica, sans-serif"
+    },
+    {
+      "text": "Stay Connected",
+      "x": 41,
+      "y": 9634,
+      "w": 556,
+      "h": 65,
+      "size": "61.44px",
+      "weight": "500",
+      "line": "65.1264px",
+      "font": "Arial, Helvetica, sans-serif"
+    }
+  ],
+  "sections": [
+    [
+      "studio",
+      0,
+      462
+    ],
+    [
+      "studio-film",
+      462,
+      1054
+    ],
+    [
+      "our-studio",
+      1516,
+      1301
+    ],
+    [
+      "studio-process",
+      2817,
+      1734
+    ],
+    [
+      "studio-clients",
+      4551,
+      587
+    ],
+    [
+      "team",
+      5138,
+      1438
+    ],
+    [
+      "approach",
+      6668,
+      962
+    ],
+    [
+      "studio-cta dark-section",
+      7740,
+      620
+    ],
+    [
+      "blog",
+      8360,
+      1192
+    ]
+  ]
+}

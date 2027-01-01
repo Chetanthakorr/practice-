@@ -110,6 +110,7 @@
   if(matchMedia('(hover:none)').matches){
     const tiles=[...document.querySelectorAll('.journal-tile')];
     tiles.forEach(tile=>tile.querySelector('a').addEventListener('click',event=>{
+      if(event.detail===0||event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
       if(!tile.classList.contains('preview-open')){event.preventDefault();tiles.forEach(other=>other.classList.toggle('preview-open',other===tile));}
     }));
   }

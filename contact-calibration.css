@@ -1,0 +1,141 @@
+/* Contact-only proportions for the shared desktop canvas. */
+@media (min-width: 1025px) {
+  .contact-page {
+    --gutter: clamp(40px, calc(6.25vw - 40px), 80px);
+  }
+
+  .contact-page .contact-hero {
+    padding-top: clamp(150px, 14.4vw, 278px);
+    padding-bottom: clamp(45px, 5.7vw, 109px);
+  }
+
+  .contact-page .contact-title {
+    font-family: AltaInter, Arial, sans-serif;
+    font-size: clamp(58px, 5.625vw, 112px);
+    font-weight: 500;
+    line-height: 1.0556;
+    letter-spacing: -.03em;
+    -webkit-text-stroke: .008em currentColor;
+  }
+
+  .contact-page .contact-quote-text {
+    font-family: AltaInter, Arial, sans-serif;
+    font-size: clamp(24px, 2.075vw, 40px);
+    line-height: 1.27;
+    letter-spacing: -.025em;
+  }
+
+  .contact-page .contact-portrait {
+    aspect-ratio: 864 / 1011;
+    border-radius: clamp(16px, 1.55vw, 30px);
+  }
+
+  .contact-page .contact-right {
+    width: 91.5%;
+    padding-top: clamp(20px, 1.55vw, 30px);
+    padding-left: clamp(12px, 1.42vw, 27px);
+  }
+
+  .contact-page .inquiry-project-heading {
+    font-family: AltaInter, Arial, sans-serif;
+    font-size: clamp(16px, .93vw, 18px);
+    font-weight: 400;
+    letter-spacing: -.01em;
+    margin-bottom: clamp(12px, .8vw, 16px);
+  }
+
+  .contact-page .faq-intro h2 {
+    font-size: clamp(60px, 5.8vw, 112px);
+    line-height: 1.04;
+    letter-spacing: -.03em;
+    font-weight: 500;
+  }
+
+  .contact-page .contact-info-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  /* Shared journal and footer use the same wide cards as the Work page. */
+  .contact-page .journal {
+    padding-top: clamp(100px, 12.2vw, 234px);
+    padding-bottom: clamp(80px, 8.9vw, 171px);
+  }
+
+  .contact-page .journal .section-head {
+    grid-template-columns: 29.5% 45.5% 25%;
+    margin-bottom: clamp(80px, 10.6vw, 204px);
+  }
+
+  .contact-page .journal .section-head h2 {
+    font-family: AltaInter, Arial, sans-serif;
+    font-size: clamp(40px, 3.75vw, 72px);
+    line-height: 1.167;
+    letter-spacing: -.02em;
+    font-weight: 500;
+  }
+
+  .contact-page .article-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(16px, 1.875vw, 36px);
+  }
+
+  .contact-page .article {
+    height: auto;
+    aspect-ratio: 1.875;
+  }
+
+  .contact-page .article-head {
+    top: auto;
+    bottom: 13%;
+    left: 2%;
+  }
+
+  .contact-page .article-bottom {
+    left: 2%;
+    right: 2%;
+    bottom: 4%;
+    opacity: 1;
+    transform: none;
+  }
+
+  .contact-page .newsletter {
+    margin-top: clamp(96px, 16.875vw, 324px);
+    padding: clamp(20px, 1.6vw, 31px);
+  }
+
+  .contact-page .footer {
+    padding-top: clamp(90px, 8.9vw, 171px);
+  }
+
+  .contact-page .footer-grid {
+    display: block;
+    padding-bottom: 0;
+  }
+
+  .contact-page .footer-info h2 {
+    font-family: AltaInter, Arial, sans-serif;
+    font-size: clamp(70px, 7.5vw, 144px);
+    line-height: 1.042;
+    font-weight: 500;
+    letter-spacing: -.03em;
+  }
+
+  .contact-page .footer-lower {
+    grid-template-columns: 28% 40%;
+    margin-top: clamp(40px, 5vw, 96px);
+  }
+
+  .contact-page .contact-form {
+    max-width: none;
+    margin-top: clamp(48px, 5vw, 96px);
+  }
+
+  .contact-page .footer-mark {
+    margin-top: clamp(60px, 7vw, 134px);
+    font-family: AltaInter, Arial, sans-serif;
+    font-size: 17.3vw;
+    line-height: .9;
+    letter-spacing: -.065em;
+    overflow: hidden;
+  }
+}

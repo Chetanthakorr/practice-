@@ -1,0 +1,40 @@
+{
+  "page": "article.html",
+  "width": 1280,
+  "viewport": [
+    1280,
+    720
+  ],
+  "scrollWidth": 1265,
+  "headings": [
+    {
+      "text": "Article not found.",
+      "x": 54,
+      "y": 244,
+      "w": 1157,
+      "h": 75,
+      "size": "71.68px",
+      "weight": "400",
+      "line": "74.5472px",
+      "font": "Arial, Helvetica, sans-serif"
+    },
+    {
+      "text": "Stay Connected",
+      "x": 54,
+      "y": 1304,
+      "w": 729,
+      "h": 81,
+      "size": "76.8px",
+      "weight": "500",
+      "line": "81.408px",
+      "font": "Arial, Helvetica, sans-serif"
+    }
+  ],
+  "sections": [
+    [
+      "container journal-newsletter-wrap",
+      692,
+      404
+    ]
+  ]
+}

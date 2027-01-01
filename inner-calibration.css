@@ -1,0 +1,148 @@
+/* Inner-page geometry and responsive safeguards. Existing HolyKnot content
+   and palette remain authoritative; keep page-specific motion controllers. */
+:is(.studio-page,.contact-page,.blog-page,.case-page) .footer-info,
+:is(.studio-page,.contact-page,.blog-page,.case-page) .contact-form { min-width: 0; }
+:is(.studio-page,.contact-page,.blog-page,.case-page) .footer-email a { overflow-wrap: anywhere; }
+:is(.studio-page,.contact-page,.blog-page,.case-page) .newsletter-form .upno,
+:is(.studio-page,.contact-page,.blog-page,.case-page) .newsletter-form .upte { text-align: left; justify-content: flex-start; }
+:is(.studio-page,.contact-page) .article-head { right: 5%; }
+:is(.studio-page,.contact-page) .article-bottom { gap: 12px; }
+.contact-page .inquiry-choices span { white-space: normal; min-height: 44px; }
+.contact-page .inquiry-form, .contact-page .inquiry-group,
+.contact-page .inquiry-info label, .contact-page .contact-right { min-width: 0; }
+.contact-page .inquiry-upload input { max-width: 100%; }
+.case-page .case-heading h1 { overflow-wrap: anywhere; }
+.case-page .case-facts > * { min-width: 0; overflow-wrap: anywhere; }
+
+/* The article's existing excerpt belongs beside the cover, not below an
+   oversized full-width dark hero. Retain the disclaimer and return links. */
+.article-page .article-surface { background: var(--hk-canvas); color: var(--hk-ink); padding-top: clamp(110px,8.2vw,160px); }
+.article-page .article-content { max-width: none; }
+.article-page .article-hero { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: clamp(16px,2vw,38px); align-items: stretch; }
+.article-page .article-hero-copy { display: flex; flex-direction: column; min-width: 0; padding: 0 0 clamp(12px,1.4vw,27px); }
+.article-page .article-content h1 { font-size: clamp(38px,4.05vw,78px); line-height: 1.13; letter-spacing: -.045em; font-weight: 500; overflow-wrap: anywhere; }
+.article-page .article-back { color: var(--hk-body); font-size: 14px; margin: 0 0 16px; align-self: flex-start; }
+.article-page .article-back:hover { color: var(--hk-small-accent); }
+.article-page .article-summary { margin-top: auto; padding-top: clamp(35px,6vw,115px); max-width: 55ch; }
+.article-page .article-detail-meta { color: var(--hk-body); margin-bottom: 12px; }
+.article-page #article-excerpt { color: var(--hk-body); font-size: clamp(15px,1.05vw,20px); line-height: 1.5; }
+.article-page .article-author { margin: 24px 0 0; }
+.article-page .article-author small { color: var(--hk-body); }
+.article-page .article-cover { width: 100%; height: 100%; max-height: none; min-height: 0; aspect-ratio: 1.18; object-fit: cover; }
+.article-page .article-hero:has(.article-cover[hidden]) { grid-template-columns: minmax(0,1fr); }
+.article-page .article-excerpt { margin: clamp(36px,5vw,90px) auto 0; font-size: 16px; }
+.article-page .article-availability { color: var(--hk-body); }
+.article-page .article-excerpt .button { background: var(--hk-ink); color: var(--hk-canvas); }
+.article-page .journal-newsletter { color: var(--hk-canvas); }
+
+@media (min-width:1025px) {
+  :is(.studio-page,.contact-page,.blog-page,.case-page) { --gutter: clamp(43px,4.2vw,81px); }
+  .contact-page .contact-hero { padding-top: clamp(150px,12.6vw,244px); }
+  :is(.studio-page,.contact-page) .journal { padding-block: clamp(90px,10vw,192px) clamp(80px,8vw,154px); }
+  :is(.studio-page,.contact-page) .journal .section-head { grid-template-columns: 25% 50% 25%; margin-bottom: clamp(55px,6.5vw,125px); }
+  :is(.studio-page,.contact-page) .journal .section-head h2 { font-size: clamp(44px,4vw,78px); line-height: 1.136; letter-spacing: -.025em; }
+  :is(.studio-page,.contact-page) .article-grid { grid-template-columns: minmax(0,1fr) minmax(0,1.88fr); gap: clamp(12px,1.5vw,28px); }
+  :is(.studio-page,.contact-page) .article { height: clamp(360px,42vw,800px); aspect-ratio: auto; }
+  :is(.studio-page,.contact-page) .article-head { top: 5%; bottom: auto; left: 5%; }
+  :is(.studio-page,.contact-page) .article-bottom { left: 5%; right: 5%; bottom: 5%; }
+  :is(.studio-page,.contact-page) .newsletter { margin-top: clamp(64px,6vw,115px); padding: clamp(24px,2.1vw,42px); }
+  :is(.studio-page,.contact-page) .newsletter-form { transform: none; }
+  :is(.studio-page,.contact-page,.blog-page,.case-page) .footer { padding-top: clamp(90px,8vw,154px); }
+  :is(.studio-page,.contact-page,.blog-page,.case-page) .footer-grid { display: grid; grid-template-columns: 63% minmax(0,1fr); gap: 4.5%; padding-bottom: clamp(65px,8.5vw,163px); }
+  :is(.studio-page,.contact-page,.blog-page,.case-page) .footer-info h2 { font-family: AltaInter, Arial, sans-serif; font-size: clamp(56px,6vw,115px); font-weight: 500; line-height: 1.04; letter-spacing: -.03em; }
+  :is(.studio-page,.contact-page,.blog-page,.case-page) .footer-lower { grid-template-columns: 44% minmax(0,56%); margin-top: clamp(45px,5.5vw,105px); }
+  :is(.studio-page,.contact-page,.blog-page,.case-page) .footer .contact-form { width: 100%; max-width: clamp(260px,23.5vw,420px); margin-top: 0; }
+  :is(.studio-page,.contact-page,.blog-page,.case-page) .footer-mark { font-family: AltaInter,Arial,sans-serif; font-size: clamp(100px,22vw,805px); line-height: .82; letter-spacing: -.045em; overflow: visible; padding-bottom: .07em; margin-top: 0; }
+  .blog-page .journal-hero { height: clamp(490px,37.5vw,850px); }
+  .blog-page .journal-globe { width: clamp(290px,26.2vw,550px); top: clamp(24px,1.6vw,36px); }
+  .blog-page .journal-heading { top: 55%; }
+  .blog-page .journal-hero-copy { top: 68%; }
+  .blog-page .journal-down { top: 64%; }
+}
+@media (min-width:701px) and (max-width:1024px) {
+  .blog-page .journal-heading { top: auto; bottom: 27%; max-width: 100%; }
+  .blog-page .journal-title { white-space: normal; }
+  .blog-page .journal-hero-copy { top: auto; bottom: 12%; left: 0; width: 60%; }
+  .blog-page .journal-down { top: auto; bottom: 12%; }
+  .blog-page .journal-tile { min-height: 390px; }
+  .article-page .article-content h1 { font-size: clamp(35px,4.8vw,50px); }
+  .article-page .article-cover { object-fit: cover; aspect-ratio: .85; }
+}
+@media (max-width:700px) {
+  .blog-page .journal-title { white-space: normal; overflow-wrap: anywhere; font-size: clamp(38px,11.5vw,76px); }
+  .blog-page .journal-heading { bottom: 134px; }
+  .blog-page .journal-tile { min-height: 420px; }
+  .blog-page .journal-card-head h2 { font-size: clamp(20px,5.8vw,25px); overflow-wrap: anywhere; }
+  .article-page .article-hero { display: flex; flex-direction: column; gap: 24px; }
+  .article-page .article-content h1 { font-size: clamp(34px,8.8vw,55px); }
+  .article-page .article-summary { padding-top: 25px; }
+  .article-page .article-cover { height: auto; aspect-ratio: 1.18; }
+  .case-page .case-meta { grid-template-columns: auto minmax(0,1fr) auto; }
+}
+/* Prevent the long HolyKnot wordmark and translated decorative media from
+   creating document-wide horizontal scrolling on detail pages. */
+.case-page { overflow-x: clip; }
+@media (min-width:1025px) {
+  .case-page .case-hero { padding-top: clamp(185px,16.3vw,313px); }
+  :is(.studio-page,.contact-page,.blog-page,.case-page) .footer-mark { font-size: clamp(92px,20vw,760px); }
+}
+/* Focused About Us / Blog / Contact responsive QA pass.
+   Preserve existing content, page motion, and the Home/Craft layout. */
+@media (min-width:701px) {
+  .studio-page .studio-statement p {
+    margin-top: clamp(24px, 2vw, 38px);
+  }
+}
+
+@media (min-width:701px) and (max-width:850px) {
+  .blog-page .journal-heading { bottom: 18%; }
+  .blog-page .journal-articles { grid-template-columns: minmax(0, 1fr); }
+  .blog-page .journal-tile,
+  .blog-page .journal-tile:nth-child(n) {
+    grid-column: 1;
+    height: clamp(420px, 64vw, 600px);
+    min-height: 0;
+  }
+}
+@media (max-width:700px) {
+  .blog-page .journal-heading { bottom: 86px; }
+}
+
+/* The longer HolyKnot inquiry labels need the entire available column.
+   Keep the quote's original three animated lines where space permits. */
+@media (min-width:1025px) {
+  .contact-page .contact-quote-text {
+    font-size: clamp(23px, 1.92vw, 37px);
+    padding-left: clamp(30px, 2.3vw, 44px);
+  }
+  .contact-page .inquiry-group:nth-child(2) .inquiry-choices { max-width: 100%; }
+}
+.contact-page .inquiry-choices label { max-width: 100%; min-width: 0; }
+.contact-page .inquiry-choices span { overflow-wrap: anywhere; }
+@media (min-width:701px) and (max-width:1024px) {
+  .contact-page .contact-hero,
+  .contact-page .contact-main {
+    grid-template-columns: minmax(0,1fr);
+    gap: 0;
+  }
+  .contact-page .contact-quote { margin-top: clamp(30px,4vw,44px); max-width: 680px; }
+  .contact-page .contact-portrait { width: 100%; max-height: 760px; }
+  .contact-page .contact-right { width: 100%; padding: 44px 0 0; }
+}
+
+/* The wide Contact animation scales an intrinsic-width text wrapper, not the
+   entire heading column; avoids a clipped overflow area while keeping motion. */
+@media (min-width:1301px) {
+  .contact-page .contact-title > span { width: fit-content; max-width: 100%; }
+}
+
+/* A minimum card height must not widen its aspect-ratio-derived grid track. */
+@media (max-width:700px) {
+  .blog-page:not(.article-page) .journal-articles { grid-template-columns: minmax(0,1fr); }
+  .blog-page:not(.article-page) .journal-tile { width: 100%; max-width: 100%; }
+}
+@media (min-width:1025px) {
+  :is(.studio-page,.contact-page,.blog-page:not(.article-page)) .footer .contact-form button {
+    width: max-content; max-width: 100%; min-width: min(190px,100%);
+  }
+}
